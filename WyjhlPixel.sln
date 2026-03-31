@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{FEAB3D2D-810B-4E95-B7B2-194CFA3E85EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WyjhlPixel.Core", "src\WyjhlPixel.Core\WyjhlPixel.Core.csproj", "{9D54A6D9-8431-4B77-A2E9-45356FBBC226}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WyjhlPixel.Game", "src\WyjhlPixel.Game\WyjhlPixel.Game.csproj", "{DF778B05-520B-438D-A02E-3AA05C6553F5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9D54A6D9-8431-4B77-A2E9-45356FBBC226}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9D54A6D9-8431-4B77-A2E9-45356FBBC226}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9D54A6D9-8431-4B77-A2E9-45356FBBC226}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9D54A6D9-8431-4B77-A2E9-45356FBBC226}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DF778B05-520B-438D-A02E-3AA05C6553F5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF778B05-520B-438D-A02E-3AA05C6553F5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF778B05-520B-438D-A02E-3AA05C6553F5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF778B05-520B-438D-A02E-3AA05C6553F5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{9D54A6D9-8431-4B77-A2E9-45356FBBC226} = {FEAB3D2D-810B-4E95-B7B2-194CFA3E85EE}
+		{DF778B05-520B-438D-A02E-3AA05C6553F5} = {FEAB3D2D-810B-4E95-B7B2-194CFA3E85EE}
+	EndGlobalSection
+EndGlobal
