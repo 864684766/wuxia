@@ -13,3 +13,49 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin Tiles/NewcomerVillage/VillageBase Map.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=False
+/processorParam:TextureFilter=Point
+/build:Tiles/NewcomerVillage/VillageBase Map.png
+
+#begin Tiles/NewcomerVillage/VillageBaseMap_Collision.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:TextureFilter=Point
+/build:Tiles/NewcomerVillage/VillageBaseMap_Collision.png
+
+#begin Sprites/NewcomerVillage/buildSprites.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/buildSprites.png
+
+#begin Sprites/NewcomerVillage/buildingShadow.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/buildingShadow.png
+
+#begin Sprites/UserRole/UserRole.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/UserRole/UserRole.png
+
+#begin Sprites/Common/Chest_SpriteSheet.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/Common/Chest_SpriteSheet.png

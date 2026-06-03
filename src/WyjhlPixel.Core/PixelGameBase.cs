@@ -2,6 +2,9 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+using WyjhlPixel.Core.Graphics;
+using WyjhlPixel.Core.Presentation;
+
 namespace WyjhlPixel.Core;
 
 /// <summary>
@@ -14,6 +17,13 @@ public abstract class PixelGameBase : Game
     public int InternalHeight { get; }
     protected SpriteBatch SpriteBatch { get; private set; } = null!;
     protected RenderTarget2D SceneTarget { get; private set; } = null!;
+    public OwnedGraphicsStates GfxStates { get; } = new();
+
+    /// <summary>为 true 时将离屏画面拉伸铺满窗口（对照模式用）。</summary>
+    public bool StretchPresentationToWindow { get; set; }
+
+    /// <summary>为 true 时将离屏画面拉伸铺满窗口（配合 PointClamp，无黑边）。</summary>
+    public bool FillPresentationToWindow { get; set; }
 
     protected PixelGameBase(int internalWidth = 320, int internalHeight = 180, int initialScale = 3)
     {
@@ -58,23 +68,26 @@ public abstract class PixelGameBase : Game
             SurfaceFormat.Color,
             DepthFormat.None,
             0,
-            RenderTargetUsage.PreserveContents);
+            RenderTargetUsage.DiscardContents);
     }
 
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.SetRenderTarget(SceneTarget);
-        GraphicsDevice.Clear(new Color(12, 12, 18));
+        var clear = StretchPresentationToWindow ? Color.Black : new Color(12, 12, 18);
+        GraphicsDevice.Clear(clear);
         DrawScene(gameTime);
 
         GraphicsDevice.SetRenderTarget(null);
         GraphicsDevice.Clear(Color.Black);
 
-        var dest = GetIntegerScaleViewport();
+        bool fill = StretchPresentationToWindow || FillPresentationToWindow;
+        var dest = GetPresentationDestination();
+        var sampler = PixelGamePresentationSamplerResolver.Resolve(GfxStates, fill);
         SpriteBatch.Begin(
             SpriteSortMode.Deferred,
-            BlendState.Opaque,
-            SamplerState.PointClamp,
+            GfxStates.Opaque,
+            sampler,
             DepthStencilState.None,
             RasterizerState.CullNone);
         SpriteBatch.Draw(SceneTarget, dest, Color.White);
@@ -105,16 +118,28 @@ public abstract class PixelGameBase : Game
         return WindowToLogical(ms.X, ms.Y);
     }
 
+    /// <summary>离屏 RT 呈现到窗口的目标区域。</summary>
+    protected Rectangle GetPresentationDestination()
+    {
+        var p = GraphicsDevice.PresentationParameters;
+        bool fill = StretchPresentationToWindow || FillPresentationToWindow;
+        return PixelGamePresentationDestinationBuilder.Build(
+            p.BackBufferWidth,
+            p.BackBufferHeight,
+            InternalWidth,
+            InternalHeight,
+            fill);
+    }
+
     protected Rectangle GetIntegerScaleViewport()
     {
-        int w = GraphicsDevice.PresentationParameters.BackBufferWidth;
-        int h = GraphicsDevice.PresentationParameters.BackBufferHeight;
-        int scale = Math.Max(1, Math.Min(w / InternalWidth, h / InternalHeight));
-        int dw = InternalWidth * scale;
-        int dh = InternalHeight * scale;
-        int x = (w - dw) / 2;
-        int y = (h - dh) / 2;
-        return new Rectangle(x, y, dw, dh);
+        var p = GraphicsDevice.PresentationParameters;
+        return PixelGamePresentationDestinationBuilder.Build(
+            p.BackBufferWidth,
+            p.BackBufferHeight,
+            InternalWidth,
+            InternalHeight,
+            fillWindow: false);
     }
 }
 

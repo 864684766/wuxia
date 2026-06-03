@@ -5,19 +5,33 @@ using Microsoft.Xna.Framework.Input;
 using WyjhlPixel.Core;
 using WyjhlPixel.Core.Input;
 using WyjhlPixel.Core.Scenes;
-using WyjhlPixel.Game.Scenes.Gameplay;
+using WyjhlPixel.Game.Scenes.NewcomerVillage;
+using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
+using WyjhlPixel.Game.Scenes.NewcomerVillage.Drawing;
 
 namespace WyjhlPixel.Game;
 
 public class Game1 : PixelGameBase
 {
+    private const int LogicWidth = 640;
+    private const int LogicHeight = 360;
+    private const int WindowScale = 2;
+
     private Texture2D _pixel = null!;
+    private Texture2D _buildingShadow = null!;
+    private Texture2D _villageBaseMap = null!;
+    private Texture2D _villageCollisionMap = null!;
+    private Texture2D _buildSprites = null!;
+    private Texture2D _userRole = null!;
+    private Texture2D _chest = null!;
+    private Texture2D _foregroundOverlay = null!;
     private readonly InputState _input = new();
     private readonly SceneStack _scenes = new();
 
-    public Game1()
+    public Game1() : base(LogicWidth, LogicHeight, WindowScale)
     {
         Window.Title = "Wyjhl Pixel (Game)";
+        FillPresentationToWindow = true;
     }
 
     protected override void LoadContent()
@@ -26,8 +40,35 @@ public class Game1 : PixelGameBase
 
         _pixel = new Texture2D(GraphicsDevice, 1, 1, false, SurfaceFormat.Color);
         _pixel.SetData(new[] { Color.White });
+        _villageBaseMap = Content.Load<Texture2D>(NewcomerVillageContentKeys.BaseMap);
+        _buildingShadow = Content.Load<Texture2D>(
+            NewcomerVillageContentKeys.BuildingShadow);
+        _villageCollisionMap = Content.Load<Texture2D>(
+            NewcomerVillageContentKeys.CollisionMap);
+        var buildRaw = Content.Load<Texture2D>(NewcomerVillageContentKeys.BuildSprites);
+        _buildSprites = BuildingSpriteTextureProcessor.Process(
+            buildRaw,
+            GraphicsDevice);
+        var roleRaw = Content.Load<Texture2D>(NewcomerVillageContentKeys.UserRole);
+        _userRole = UserRoleTextureProcessor.Process(roleRaw, GraphicsDevice);
+        var chestRaw = Content.Load<Texture2D>(NewcomerVillageContentKeys.Chest);
+        _chest = TreasureChestTextureProcessor.Process(chestRaw, GraphicsDevice);
+        _foregroundOverlay = ForegroundOverlayTextureBuilder.Build(
+            _villageBaseMap,
+            _villageCollisionMap,
+            GraphicsDevice);
 
-        _scenes.Replace(new GameplayScene(this, _input, _pixel));
+        _scenes.Replace(new NewcomerVillageScene(
+            this,
+            _input,
+            _pixel,
+            _buildingShadow,
+            _villageBaseMap,
+            _villageCollisionMap,
+            _buildSprites,
+            _userRole,
+            _chest,
+            _foregroundOverlay));
     }
 
     protected override void Update(GameTime gameTime)

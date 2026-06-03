@@ -24,7 +24,8 @@ public sealed class SceneStack
 
     public void Replace(IScene scene)
     {
-        Pop();
+        if (_stack.Count > 0)
+            Pop();
         Push(scene);
     }
 
