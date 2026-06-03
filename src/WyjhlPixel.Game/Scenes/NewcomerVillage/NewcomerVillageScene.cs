@@ -12,6 +12,7 @@ using WyjhlPixel.Game.Scenes.NewcomerVillage.Navigation.Analysis;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Navigation.Debug;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Navigation.Physics;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Player;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Animation;
 
 namespace WyjhlPixel.Game.Scenes.NewcomerVillage;
 
@@ -30,8 +31,10 @@ public sealed class NewcomerVillageScene : IScene
   private readonly Texture2D _userRole;
   private readonly Texture2D _chest;
   private readonly Texture2D _foregroundOverlay;
+  private readonly Texture2D _farmer;
   private readonly Camera2D _camera = new();
   private readonly NewcomerVillageWorldDrawer _worldDrawer = new();
+  private readonly NewcomerVillageSceneCharacterAnimStateBuffer _sceneCharacterAnim = new();
   private NewcomerVillagePlayerController _playerController = null!;
   private NewcomerVillageWalkabilityOverlay _walkOverlay = null!;
   private MapAnalyzedWalkabilityAnalysisResult _walkAnalysis = null!;
@@ -54,7 +57,8 @@ public sealed class NewcomerVillageScene : IScene
     Texture2D buildSprites,
     Texture2D userRole,
     Texture2D chest,
-    Texture2D foregroundOverlay)
+    Texture2D foregroundOverlay,
+    Texture2D farmer)
   {
     _game = game;
     _input = input;
@@ -66,6 +70,7 @@ public sealed class NewcomerVillageScene : IScene
     _userRole = userRole;
     _chest = chest;
     _foregroundOverlay = foregroundOverlay;
+    _farmer = farmer;
   }
 
   /// <inheritdoc />
@@ -91,7 +96,14 @@ public sealed class NewcomerVillageScene : IScene
     UpdateDebugToggles();
     if (_collisionAlignDebug)
       return;
+    UpdateSceneCharacters(gameTime);
     _playerController.Update(gameTime);
+  }
+
+  private void UpdateSceneCharacters(GameTime gameTime)
+  {
+    float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+    NewcomerVillageSceneCharacterAnimUpdater.Update(_sceneCharacterAnim, dt);
   }
 
   /// <inheritdoc />
@@ -252,7 +264,10 @@ public sealed class NewcomerVillageScene : IScene
       _buildSprites,
       _chest,
       _userRole,
-      _playerController.State);
+      _farmer,
+      _playerController.State,
+      _sceneCharacterAnim,
+      _camera.Zoom);
     ForegroundOverlayDrawer.Draw(spriteBatch, _foregroundOverlay);
     DrawWalkabilityOverlayIfEnabled(spriteBatch);
     DrawDebugGridIfEnabled(spriteBatch);

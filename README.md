@@ -3,7 +3,7 @@
 一个用于开发 **2D 像素游戏**的 MonoGame 项目骨架，默认提供：
 - **固定逻辑分辨率**（例如 320×180）
 - **离屏渲染 RenderTarget2D**
-- **整数倍缩放 + 最近邻采样（PointClamp）**，保证像素边缘清晰
+- **整数倍缩放 + 最近邻采样（PointClamp）**，保证像素边缘清晰；默认 `FillPresentationToWindow` **铺满窗口**（无黑边）；关闭后退回整数倍居中
 - 支持 **命令行 build / publish**，可生成可运行的 `.exe`
 
 ## 目录结构（分层架构）
@@ -47,6 +47,9 @@
       │  ├─ Content.mgcb          # 内容管道（贴图、字体等资源）
       │  ├─ Tiles/NewcomerVillage/   # 新手村底图（VillageBase Map.png）
       │  └─ Sprites/NewcomerVillage/ # 建筑精灵表（buildSprites.png）
+      ├─ SceneCharacters/          # 场景 NPC（每场景一文件夹，见 docs/SCENE_CHARACTERS.md）
+      │  ├─ Common/               # 呼吸动画、与主角等高缩放、底边中心绘制
+      │  └─ NewcomerVillage/      # 新手村人物（农夫等）
       └─ Scenes/
          ├─ Gameplay/
          │  └─ GameplayScene.cs   # 示例场景（保留）
@@ -172,4 +175,6 @@ macOS（Intel）：
 **主角**：`UserRole.png` 每方向三帧（非等分网格，见 `Config/UserRoleFrameAtlas.cs`），方向为下/上/右（左=右向翻转），站立取中间帧；WASD/方向键移动，镜头跟随**吸附后的显示脚底**（`DisplayPosition`，与相机同一像素网格，避免斜走抖动）；仅去除近白背景、本体强制不透明；与建筑同一深度批次按脚底 Y 排序遮挡。
 
 **添加图片**：放入 `Content/` 对应子目录 → 在 `Content.mgcb` 登记 → `Content.Load<Texture2D>("相对路径(无扩展名)")`。
+
+**场景 NPC**：见 [docs/SCENE_CHARACTERS.md](docs/SCENE_CHARACTERS.md)（`SceneCharacters/{场景名}/` 分层）。
 

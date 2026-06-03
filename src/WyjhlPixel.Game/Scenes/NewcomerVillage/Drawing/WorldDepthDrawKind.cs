@@ -16,4 +16,7 @@ public enum WorldDepthDrawKind
 
   /// <summary>主角精灵。</summary>
   Player = 3,
+
+  /// <summary>场景 NPC（与主角同队列按 Y 排序）。</summary>
+  SceneCharacter = 4,
 }

@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework.Graphics;
+using WyjhlPixel.Game.SceneCharacters.Common;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Player;
 
@@ -21,6 +22,10 @@ public static class WorldDepthSortedDrawer
   /// <param name="chestTexture">宝箱纹理。</param>
   /// <param name="userRole">主角纹理。</param>
   /// <param name="playerState">主角状态。</param>
+  /// <param name="sceneCharacters">场景人物摆放。</param>
+  /// <param name="farmerTexture">农夫纹理。</param>
+  /// <param name="sceneCharacterElapsed">各人物动画秒数。</param>
+  /// <param name="cameraZoom">相机缩放。</param>
   public static void Draw(
     SpriteBatch spriteBatch,
     Texture2D buildingShadow,
@@ -30,12 +35,17 @@ public static class WorldDepthSortedDrawer
     Texture2D buildSprites,
     Texture2D chestTexture,
     Texture2D userRole,
-    NewcomerVillagePlayerState playerState)
+    NewcomerVillagePlayerState playerState,
+    SceneCharacterPlacementEntry[] sceneCharacters,
+    Texture2D farmerTexture,
+    float[] sceneCharacterElapsed,
+    float cameraZoom)
   {
     foreach (var entry in entries)
     {
       DrawOneEntry(spriteBatch, buildingShadow, entry, placements, chests,
-        buildSprites, chestTexture, userRole, playerState);
+        buildSprites, chestTexture, userRole, playerState,
+        sceneCharacters, farmerTexture, sceneCharacterElapsed, cameraZoom);
     }
   }
 
@@ -48,16 +58,35 @@ public static class WorldDepthSortedDrawer
     Texture2D buildSprites,
     Texture2D chestTexture,
     Texture2D userRole,
-    NewcomerVillagePlayerState playerState)
+    NewcomerVillagePlayerState playerState,
+    SceneCharacterPlacementEntry[] sceneCharacters,
+    Texture2D farmerTexture,
+    float[] sceneCharacterElapsed,
+    float cameraZoom)
   {
     if (entry.Kind == WorldDepthDrawKind.Player)
-      DrawPlayer(spriteBatch, userRole, playerState, entry);
+      DrawPlayer(spriteBatch, userRole, playerState, entry, cameraZoom);
+    else if (entry.Kind == WorldDepthDrawKind.SceneCharacter)
+      DrawSceneCharacter(spriteBatch, farmerTexture, sceneCharacters,
+        sceneCharacterElapsed, entry, cameraZoom);
     else if (entry.Kind == WorldDepthDrawKind.Chest)
       DrawChest(spriteBatch, chestTexture, chests, entry);
     else if (entry.Kind == WorldDepthDrawKind.BuildingShadow)
       DrawBuildingShadow(spriteBatch, buildSprites, buildingShadow, placements, entry);
     else
       DrawBuilding(spriteBatch, buildSprites, placements, entry);
+  }
+
+  private static void DrawSceneCharacter(
+    SpriteBatch spriteBatch,
+    Texture2D farmerTexture,
+    SceneCharacterPlacementEntry[] placements,
+    float[] elapsedByIndex,
+    WorldDepthDrawEntry entry,
+    float cameraZoom)
+  {
+    WorldDepthSortedDrawerSceneCharacter.Draw(
+      spriteBatch, farmerTexture, placements, elapsedByIndex, entry, cameraZoom);
   }
 
   private static void DrawBuildingShadow(
@@ -100,9 +129,10 @@ public static class WorldDepthSortedDrawer
     SpriteBatch spriteBatch,
     Texture2D userRole,
     NewcomerVillagePlayerState playerState,
-    WorldDepthDrawEntry entry)
+    WorldDepthDrawEntry entry,
+    float cameraZoom)
   {
     UserRoleDrawer.DrawWithDepth(
-      spriteBatch, userRole, playerState, entry.LayerDepth);
+      spriteBatch, userRole, playerState, entry.LayerDepth, cameraZoom);
   }
 }

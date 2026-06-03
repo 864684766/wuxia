@@ -1,0 +1,10 @@
+namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
+
+/// <summary>
+/// 新手村场景人物标识（与摆放、绘制分发对应）。
+/// </summary>
+public static class NewcomerVillageSceneCharacterIds
+{
+  /// <summary>农夫（呼吸待机动画）。</summary>
+  public const int Farmer = 1;
+}

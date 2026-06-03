@@ -1,5 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Animation;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Player;
 
@@ -34,18 +36,28 @@ public sealed class NewcomerVillageWorldDrawer
   /// <param name="userRole">主角纹理。</param>
   /// <param name="buildingShadow">建筑阴影透明 PNG。</param>
   /// <param name="playerState">主角状态。</param>
+  /// <param name="farmerTexture">农夫纹理。</param>
+  /// <param name="sceneCharacterAnim">场景人物动画缓冲。</param>
+  /// <param name="cameraZoom">相机缩放。</param>
   public void DrawSortedEntities(
     SpriteBatch spriteBatch,
     Texture2D buildingShadow,
     Texture2D buildSprites,
     Texture2D chest,
     Texture2D userRole,
-    NewcomerVillagePlayerState playerState)
+    Texture2D farmerTexture,
+    NewcomerVillagePlayerState playerState,
+    NewcomerVillageSceneCharacterAnimStateBuffer sceneCharacterAnim,
+    float cameraZoom)
   {
+    var sceneChars = NewcomerVillageSceneCharacterPlacements.All;
+    var elapsed = NewcomerVillageSceneCharacterElapsedSecondsExtractor.Extract(
+      sceneCharacterAnim);
     var entries = WorldDepthDrawQueueBuilder.Build(
       _sortedPlacements,
       TreasureChestPlacementConfig.Chests,
-      playerState);
+      playerState,
+      sceneChars);
     WorldDepthSortedDrawer.Draw(
       spriteBatch,
       buildingShadow,
@@ -55,6 +67,10 @@ public sealed class NewcomerVillageWorldDrawer
       buildSprites,
       chest,
       userRole,
-      playerState);
+      playerState,
+      sceneChars,
+      farmerTexture,
+      elapsed,
+      cameraZoom);
   }
 }

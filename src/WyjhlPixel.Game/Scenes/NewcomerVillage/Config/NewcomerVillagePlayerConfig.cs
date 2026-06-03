@@ -10,7 +10,7 @@ public static class NewcomerVillagePlayerConfig
   /// <summary>世界移动速度（像素/秒）。</summary>
   public const float MoveSpeed = 100f;
 
-  /// <summary>精灵世界缩放。</summary>
+  /// <summary>旧版统一缩放（已由 <see cref="NewcomerVillagePlayerWorldScaleProvider"/> 按帧取代）。</summary>
   public const float WorldScale = 0.15f;
 
   /// <summary>行走动画帧间隔（秒）。</summary>

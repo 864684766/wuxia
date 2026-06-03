@@ -1,4 +1,5 @@
 using System;
+using WyjhlPixel.Game.SceneCharacters.Common;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Player;
 
@@ -15,19 +16,26 @@ public static class WorldDepthDrawQueueBuilder
   /// <param name="placements">建筑摆放。</param>
   /// <param name="chests">宝箱列表。</param>
   /// <param name="playerState">主角状态。</param>
+  /// <param name="sceneCharacters">场景人物摆放。</param>
   /// <returns>排序后的绘制项。</returns>
   public static WorldDepthDrawEntry[] Build(
     BuildingPlacementEntry[] placements,
     TreasureChestEntry[] chests,
-    NewcomerVillagePlayerState playerState)
+    NewcomerVillagePlayerState playerState,
+    SceneCharacterPlacementEntry[] sceneCharacters)
   {
     int buildingCount = placements.Length;
     int shadowCount = ResolveShadowEntryCount(buildingCount);
-    int total = shadowCount + buildingCount + chests.Length + 1;
+    int npcCount = sceneCharacters.Length;
+    int total = shadowCount + buildingCount + chests.Length + npcCount + 1;
     var entries = new WorldDepthDrawEntry[total];
     FillBuildingShadows(entries, 0, placements, shadowCount);
     FillBuildings(entries, shadowCount, placements);
-    FillChests(entries, shadowCount + buildingCount, chests);
+    int chestOffset = shadowCount + buildingCount;
+    FillChests(entries, chestOffset, chests);
+    int npcOffset = chestOffset + chests.Length;
+    WorldDepthDrawQueueBuilderSceneCharacterFill.Fill(
+      entries, npcOffset, sceneCharacters);
     FillPlayer(entries, total - 1, playerState, placements);
     Array.Sort(entries, WorldDepthDrawEntryComparer.Compare);
     return entries;

@@ -3,7 +3,7 @@ using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 namespace WyjhlPixel.Game.Scenes.NewcomerVillage.Player;
 
 /// <summary>
-/// 更新主角行走动画帧。
+/// 更新主角行走/站立动画。
 /// </summary>
 public static class NewcomerVillagePlayerAnimator
 {
@@ -15,31 +15,22 @@ public static class NewcomerVillagePlayerAnimator
   public static void Update(NewcomerVillagePlayerState state, float deltaSeconds)
   {
     if (!state.IsMoving)
-    {
-      state.AnimColumn = UserRoleSpriteConfig.IdleColumnIndex;
-      state.AnimTimer = 0f;
-      return;
-    }
-    AdvanceWalkFrame(state, deltaSeconds);
+      ResetIdle(state);
+    else
+      AdvanceWalk(state, deltaSeconds);
   }
 
-  private static void AdvanceWalkFrame(
+  private static void ResetIdle(NewcomerVillagePlayerState state)
+  {
+    state.AnimColumn = UserRoleSpriteConfig.IdleColumnIndex;
+    state.AnimTimer = 0f;
+  }
+
+  private static void AdvanceWalk(
     NewcomerVillagePlayerState state,
     float deltaSeconds)
   {
     state.AnimTimer += deltaSeconds;
-    if (state.AnimTimer < NewcomerVillagePlayerConfig.WalkFrameSeconds)
-      return;
-    state.AnimTimer = 0f;
-    state.AnimColumn = NextWalkColumn(state.AnimColumn);
-  }
-
-  private static int NextWalkColumn(int current)
-  {
-    if (current == 0)
-      return UserRoleSpriteConfig.IdleColumnIndex;
-    if (current == UserRoleSpriteConfig.IdleColumnIndex)
-      return 2;
-    return 0;
+    state.AnimColumn = NewcomerVillagePlayerWalkColumnResolver.Resolve(state.AnimTimer);
   }
 }

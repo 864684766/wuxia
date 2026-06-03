@@ -8,6 +8,8 @@ using WyjhlPixel.Core.Scenes;
 using WyjhlPixel.Game.Scenes.NewcomerVillage;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Drawing;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Drawing;
 
 namespace WyjhlPixel.Game;
 
@@ -25,12 +27,14 @@ public class Game1 : PixelGameBase
     private Texture2D _userRole = null!;
     private Texture2D _chest = null!;
     private Texture2D _foregroundOverlay = null!;
+    private Texture2D _farmer = null!;
     private readonly InputState _input = new();
     private readonly SceneStack _scenes = new();
 
     public Game1() : base(LogicWidth, LogicHeight, WindowScale)
     {
         Window.Title = "Wyjhl Pixel (Game)";
+        // 整数倍放大到窗口（非拉伸），与图片查看器最近邻放大一致。
         FillPresentationToWindow = true;
     }
 
@@ -57,6 +61,9 @@ public class Game1 : PixelGameBase
             _villageBaseMap,
             _villageCollisionMap,
             GraphicsDevice);
+        var farmerRaw = Content.Load<Texture2D>(
+            NewcomerVillageSceneCharacterContentKeys.Farmer);
+        _farmer = FarmerTextureProcessor.Process(farmerRaw, GraphicsDevice);
 
         _scenes.Replace(new NewcomerVillageScene(
             this,
@@ -68,7 +75,8 @@ public class Game1 : PixelGameBase
             _buildSprites,
             _userRole,
             _chest,
-            _foregroundOverlay));
+            _foregroundOverlay,
+            _farmer));
     }
 
     protected override void Update(GameTime gameTime)

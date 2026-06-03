@@ -52,6 +52,14 @@
 /processorParam:TextureFilter=Point
 /build:Sprites/UserRole/UserRole.png
 
+#begin Sprites/NewcomerVillage/farmer.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/farmer.png
+
 #begin Sprites/Common/Chest_SpriteSheet.png
 /importer:TextureImporter
 /processor:TextureProcessor

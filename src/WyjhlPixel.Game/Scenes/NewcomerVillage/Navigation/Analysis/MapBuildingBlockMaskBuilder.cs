@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Navigation;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 
 namespace WyjhlPixel.Game.Scenes.NewcomerVillage.Navigation.Analysis;
@@ -25,6 +26,7 @@ public static class MapBuildingBlockMaskBuilder
     var pixels = ReadPixels(buildSprites);
     MarkAllPlacements(mask, pixels, buildSprites.Width, grid.TileSize);
     MapBuildingBlockMaskChestAppender.Append(mask, chestTexture, grid.TileSize);
+    MapBuildingBlockMaskSceneCharacterAppender.Append(mask, grid.TileSize);
     return mask;
   }
 

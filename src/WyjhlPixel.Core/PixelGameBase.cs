@@ -22,7 +22,7 @@ public abstract class PixelGameBase : Game
     /// <summary>为 true 时将离屏画面拉伸铺满窗口（对照模式用）。</summary>
     public bool StretchPresentationToWindow { get; set; }
 
-    /// <summary>为 true 时将离屏画面拉伸铺满窗口（配合 PointClamp，无黑边）。</summary>
+    /// <summary>为 true 时以窗口内最大整数倍呈现（居中，可能留黑边，不拉伸糊屏）。</summary>
     public bool FillPresentationToWindow { get; set; }
 
     protected PixelGameBase(int internalWidth = 320, int internalHeight = 180, int initialScale = 3)
@@ -102,14 +102,9 @@ public abstract class PixelGameBase : Game
     /// <summary>将窗口坐标映射到逻辑像素坐标（黑边外返回 null）。</summary>
     protected Vector2? WindowToLogical(int windowX, int windowY)
     {
-        var vp = GetIntegerScaleViewport();
-        if (!vp.Contains(windowX, windowY))
-            return null;
-
-        int scale = vp.Width / InternalWidth;
-        float x = (windowX - vp.X) / (float)scale;
-        float y = (windowY - vp.Y) / (float)scale;
-        return new Vector2(x, y);
+        var vp = GetPresentationDestination();
+        return PixelGamePresentationWindowToLogicalMapper.Map(
+            windowX, windowY, vp, InternalWidth, InternalHeight);
     }
 
     public Vector2? GetLogicalMousePosition()
@@ -131,15 +126,6 @@ public abstract class PixelGameBase : Game
             fill);
     }
 
-    protected Rectangle GetIntegerScaleViewport()
-    {
-        var p = GraphicsDevice.PresentationParameters;
-        return PixelGamePresentationDestinationBuilder.Build(
-            p.BackBufferWidth,
-            p.BackBufferHeight,
-            InternalWidth,
-            InternalHeight,
-            fillWindow: false);
-    }
+    protected Rectangle GetIntegerScaleViewport() => GetPresentationDestination();
 }
 
