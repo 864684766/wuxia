@@ -1,7 +1,7 @@
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 
 /// <summary>
-/// 农夫裁剪参考高度（三帧共用 scale，避免帧间缩放抖动）。
+/// 农夫裁剪高度（文档/调试；缩放见 <see cref="NewcomerVillageFarmerWorldScaleFromTrimProvider"/> 按帧高度）。
 /// </summary>
 public static class NewcomerVillageFarmerSpriteTrimReferenceHeightConfig
 {

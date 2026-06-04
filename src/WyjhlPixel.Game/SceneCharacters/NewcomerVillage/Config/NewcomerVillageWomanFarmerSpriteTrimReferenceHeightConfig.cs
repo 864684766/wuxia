@@ -1,7 +1,7 @@
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 
 /// <summary>
-/// 农妇裁剪参考高度（三帧共用 scale）。
+/// 农妇裁剪高度（文档/调试；缩放按各帧矩形高度）。
 /// </summary>
 public static class NewcomerVillageWomanFarmerSpriteTrimReferenceHeightConfig
 {

@@ -76,6 +76,134 @@
 /processorParam:TextureFilter=Point
 /build:Sprites/NewcomerVillage/qgrwz.png
 
+#begin Sprites/NewcomerVillage/Water/water_frame_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_frame_0.png
+
+#begin Sprites/NewcomerVillage/Water/water_frame_1.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_frame_1.png
+
+#begin Sprites/NewcomerVillage/Water/water_frame_2.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_frame_2.png
+
+#begin Sprites/NewcomerVillage/Water/water_frame_3.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_frame_3.png
+
+#begin Sprites/NewcomerVillage/Water/water_frame_4.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_frame_4.png
+
+#begin Sprites/NewcomerVillage/Water/water_frame_5.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_frame_5.png
+
+#begin Sprites/NewcomerVillage/Water/water_frame_6.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_frame_6.png
+
+#begin Sprites/NewcomerVillage/Water/water_frame_7.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_frame_7.png
+
+#begin Sprites/NewcomerVillage/Water/water_highlight_frame_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_highlight_frame_0.png
+
+#begin Sprites/NewcomerVillage/Water/water_highlight_frame_1.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_highlight_frame_1.png
+
+#begin Sprites/NewcomerVillage/Water/water_highlight_frame_2.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_highlight_frame_2.png
+
+#begin Sprites/NewcomerVillage/Water/water_highlight_frame_3.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_highlight_frame_3.png
+
+#begin Sprites/NewcomerVillage/Water/water_highlight_frame_4.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_highlight_frame_4.png
+
+#begin Sprites/NewcomerVillage/Water/water_highlight_frame_5.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_highlight_frame_5.png
+
+#begin Sprites/NewcomerVillage/Water/water_highlight_frame_6.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_highlight_frame_6.png
+
+#begin Sprites/NewcomerVillage/Water/water_highlight_frame_7.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/Water/water_highlight_frame_7.png
+
 #begin Sprites/Common/Chest_SpriteSheet.png
 /importer:TextureImporter
 /processor:TextureProcessor

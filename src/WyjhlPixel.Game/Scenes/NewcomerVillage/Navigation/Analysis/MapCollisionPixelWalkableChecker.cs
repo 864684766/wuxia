@@ -15,6 +15,8 @@ public static class MapCollisionPixelWalkableChecker
   /// <returns>亮度达阈值则为可走。</returns>
   public static bool IsWalkable(Color pixel)
   {
+    if (MapCollisionWaterPixelClassifier.IsWater(pixel))
+      return false;
     if (MapCollisionForegroundGreenPixelClassifier.IsForegroundGreen(pixel))
       return true;
     int luminance = (pixel.R + pixel.G + pixel.B) / 3;

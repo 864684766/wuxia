@@ -34,10 +34,12 @@ public sealed class NewcomerVillageScene : IScene
   private readonly Texture2D _userRole;
   private readonly Texture2D _chest;
   private readonly Texture2D _foregroundOverlay;
+  private readonly NewcomerVillageWaterFlowTextures _waterFlowTextures;
   private readonly NewcomerVillageSceneCharacterTextures _sceneCharacterTextures;
   private readonly Texture2D _qgrwzTexture;
   private readonly Camera2D _camera = new();
   private readonly NewcomerVillageWorldDrawer _worldDrawer = new();
+  private readonly NewcomerVillageWaterFlowAnimator _waterFlowAnimator = new();
   private readonly NewcomerVillageSceneCharacterAnimStateBuffer _sceneCharacterAnim = new();
   private readonly QgrwzNpcController _qgrwzNpc = new();
   private NewcomerVillagePlayerController _playerController = null!;
@@ -63,6 +65,7 @@ public sealed class NewcomerVillageScene : IScene
     Texture2D userRole,
     Texture2D chest,
     Texture2D foregroundOverlay,
+    NewcomerVillageWaterFlowTextures waterFlowTextures,
     NewcomerVillageSceneCharacterTextures sceneCharacterTextures,
     Texture2D qgrwzTexture)
   {
@@ -76,6 +79,7 @@ public sealed class NewcomerVillageScene : IScene
     _userRole = userRole;
     _chest = chest;
     _foregroundOverlay = foregroundOverlay;
+    _waterFlowTextures = waterFlowTextures;
     _sceneCharacterTextures = sceneCharacterTextures;
     _qgrwzTexture = qgrwzTexture;
   }
@@ -105,6 +109,7 @@ public sealed class NewcomerVillageScene : IScene
     if (_collisionAlignDebug)
       return;
     UpdateSceneCharacters(gameTime);
+    _waterFlowAnimator.Advance((float)gameTime.ElapsedGameTime.TotalSeconds);
     UpdateWalkingNpc(gameTime);
     _playerController.MovementEnabled = !_qgrwzNpc.IsDialogueActive;
     _playerController.WalkingNpcBlockFeet = _qgrwzNpc.State.Position;
@@ -140,6 +145,7 @@ public sealed class NewcomerVillageScene : IScene
     }
     var matrix = BuildWorldRenderMatrix();
     var gfxStates = _game.GfxStates;
+    int waterFrame = _waterFlowAnimator.FrameIndex;
     spriteBatch.Begin(
       SpriteSortMode.Deferred,
       gfxStates.AlphaBlend,
@@ -148,7 +154,30 @@ public sealed class NewcomerVillageScene : IScene
       null,
       null,
       matrix);
-    DrawWorldContent(spriteBatch);
+    DrawWorldTerrainLayer(spriteBatch);
+    spriteBatch.End();
+
+    spriteBatch.Begin(
+      SpriteSortMode.Deferred,
+      gfxStates.Additive,
+      gfxStates.PointClamp,
+      null,
+      null,
+      null,
+      matrix);
+    NewcomerVillageWaterFlowDrawer.DrawHighlight(
+      spriteBatch, _waterFlowTextures, waterFrame);
+    spriteBatch.End();
+
+    spriteBatch.Begin(
+      SpriteSortMode.Deferred,
+      gfxStates.AlphaBlend,
+      gfxStates.PointClamp,
+      null,
+      null,
+      null,
+      matrix);
+    DrawWorldEntityLayer(spriteBatch);
     spriteBatch.End();
   }
 
@@ -284,10 +313,16 @@ public sealed class NewcomerVillageScene : IScene
     _camera.Follow(_playerController.State.DisplayPosition);
   }
 
-  private void DrawWorldContent(SpriteBatch spriteBatch)
+  private void DrawWorldTerrainLayer(SpriteBatch spriteBatch)
   {
     _worldDrawer.DrawBaseMap(spriteBatch, _baseMap);
+    NewcomerVillageWaterFlowDrawer.Draw(
+      spriteBatch, _waterFlowTextures, _waterFlowAnimator.FrameIndex);
     DrawCollisionPngOverlayIfEnabled(spriteBatch);
+  }
+
+  private void DrawWorldEntityLayer(SpriteBatch spriteBatch)
+  {
     _worldDrawer.DrawSortedEntities(
       spriteBatch,
       _buildingShadow,

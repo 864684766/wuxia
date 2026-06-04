@@ -16,6 +16,6 @@ public static class UserRoleCollisionDisplayHeightCalculator
   {
     var (frame, _) = UserRoleFrameResolver.Resolve(
       facing, UserRoleSpriteConfig.IdleColumnIndex);
-    return frame.Height * NewcomerVillagePlayerConfig.WorldScale;
+    return NewcomerVillageCharacterDisplayConfig.LogicalDisplayHeightPixels;
   }
 }

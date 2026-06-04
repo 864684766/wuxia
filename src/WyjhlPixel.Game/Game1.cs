@@ -76,6 +76,7 @@ public class Game1 : PixelGameBase
         var qgrwzRaw = Content.Load<Texture2D>(QgrwzNpcContentKeys.Sprite);
         _qgrwzTexture = SceneCharacterSpriteTextureProcessor.Process(
             qgrwzRaw, GraphicsDevice);
+        var waterFlowTextures = NewcomerVillageWaterFlowTexturesLoader.Load(Content);
 
         _scenes.Replace(new NewcomerVillageScene(
             this,
@@ -88,6 +89,7 @@ public class Game1 : PixelGameBase
             _userRole,
             _chest,
             _foregroundOverlay,
+            waterFlowTextures,
             _sceneCharacterTextures,
             _qgrwzTexture));
     }

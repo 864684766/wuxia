@@ -74,7 +74,7 @@ src/WyjhlPixel.Game/SceneCharacters/
 - **动画**：经 `SceneCharacterNpcAnimationDrawer`（`NewcomerVillageFarmerBreathAnimationConfig.Spec`）。
 - **裁剪/脚点**：`NewcomerVillageFarmerSpriteConfig` / `NewcomerVillageFarmerSpriteTrimFrameRects`（素材更新后需与 PNG 同步）。
 - **摆放**：区块 **S080** 中心（`NewcomerVillageFarmerPlacementConfig.SectorId = 80`）。
-- **绘制**：抠图后实测矩形 + 脚底锚定 + `scale=44÷294`；**勿**对加载纹理做列平移。
+- **绘制**：抠图后实测矩形 + 脚底锚定 + `scale=44÷当前帧裁剪高度`（与主角同规则）；**勿**对加载纹理做列平移。
 - **碰撞**：`NewcomerVillageFarmerCollisionConfig` 圆形阻挡。
 - **排序**：`WorldDepthDrawQueueBuilder`，类型 `WorldDepthDrawKind.SceneCharacter`。
 
@@ -84,4 +84,4 @@ src/WyjhlPixel.Game/SceneCharacters/
 
 ## 农妇（S115）
 
-与农夫相同：`SceneCharacterNpcAnimationDrawer`、插帧 Hold、44 逻辑像素高、圆形阻挡。配置前缀 `NewcomerVillageWomanFarmer*`。
+与农夫相同：`SceneCharacterNpcAnimationDrawer`、插帧 Hold、按帧 `44÷裁剪高度` 与主角同高、圆形阻挡。配置前缀 `NewcomerVillageWomanFarmer*`。

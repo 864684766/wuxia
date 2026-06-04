@@ -1,0 +1,36 @@
+Generate RPG Maker style sprite sheets.
+
+The sprite sheet must follow the RPG Maker character sheet standard.
+
+Create a 3×3 sprite sheet.
+
+Row 1 = Facing Down
+Row 2 = Facing Up
+Row 3 = Facing Left
+
+Frame order in every row:
+Frame 1 = Left foot forward
+Frame 2 = Idle standing
+Frame 3 = Right foot forward
+
+All frames must use identical bounding boxes.
+
+The character must remain centered inside the bounding box.
+
+The character pivot point must remain fixed.
+
+Within the same direction:
+only limbs and handheld equipment may animate.
+
+Between different directions:
+redraw the character from the proper viewing angle while preserving identical scale, proportions, and visual weight.
+
+Maintain equal spacing between frames.
+
+Suitable for automatic game-engine slicing.
+
+Pixel perfect.
+
+No text.
+No frame borders.
+Transparent or white background.

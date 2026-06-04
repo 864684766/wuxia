@@ -1,10 +1,9 @@
-using WyjhlPixel.Game.SceneCharacters.Common;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 
 /// <summary>
-/// 农夫缩放（与主角相同：按当前帧源矩形高度 → 44 逻辑像素）。
+/// 农夫缩放（按当前帧裁剪高度，与主角同高）。
 /// </summary>
 public static class NewcomerVillageFarmerWorldScaleFromTrimProvider
 {
@@ -15,9 +14,7 @@ public static class NewcomerVillageFarmerWorldScaleFromTrimProvider
   /// <returns>scale。</returns>
   public static float Get(int frameIndex)
   {
-    _ = frameIndex;
-    return SceneCharacterIntegerLogicalHeightScaleResolver.Resolve(
-      NewcomerVillageFarmerSpriteTrimReferenceHeightConfig.ReferenceTrimHeightPixels,
-      NewcomerVillageCharacterDisplayConfig.LogicalDisplayHeightPixels);
+    var trim = NewcomerVillageFarmerSpriteTrimFrameRects.Get(frameIndex);
+    return NewcomerVillageCharacterWorldScaleProvider.FromSourceHeight(trim.Height);
   }
 }

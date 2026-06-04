@@ -16,6 +16,15 @@ public sealed class OwnedGraphicsStates
     AlphaDestinationBlend = Blend.InverseSourceAlpha,
   };
 
+  /// <summary>加法高亮（水面泡沫/反光）。</summary>
+  public BlendState Additive { get; } = new()
+  {
+    ColorSourceBlend = Blend.SourceAlpha,
+    AlphaSourceBlend = Blend.One,
+    ColorDestinationBlend = Blend.One,
+    AlphaDestinationBlend = Blend.One,
+  };
+
   /// <summary>不透明混合（离屏目标合成）。</summary>
   public BlendState Opaque { get; } = new()
   {

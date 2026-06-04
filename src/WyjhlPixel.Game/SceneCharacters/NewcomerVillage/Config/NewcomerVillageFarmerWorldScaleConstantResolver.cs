@@ -1,4 +1,3 @@
-using WyjhlPixel.Game.SceneCharacters.Common;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
@@ -14,8 +13,7 @@ public static class NewcomerVillageFarmerWorldScaleConstantResolver
   /// <returns>SpriteBatch 缩放。</returns>
   public static float Resolve()
   {
-    return SceneCharacterIntegerLogicalHeightScaleResolver.Resolve(
-      NewcomerVillageFarmerSpriteUniformScaleConfig.ScaleSourceHeightPixels,
-      NewcomerVillageCharacterDisplayConfig.LogicalDisplayHeightPixels);
+    return NewcomerVillageCharacterWorldScaleProvider.FromSourceHeight(
+      NewcomerVillageFarmerSpriteTrimReferenceHeightConfig.ReferenceTrimHeightPixels);
   }
 }

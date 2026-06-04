@@ -34,6 +34,8 @@
 
 碰撞图绿色像素表示「可穿行前景」：人物可走过，但 `ForegroundOverlayTextureBuilder` 会复制同位置底图像素，在人物与实体绘制后再覆盖一次。
 
+碰撞图**蓝色**像素表示**水域**：不可行走（`MapCollisionWaterPixelClassifier`）。流水由 `scripts/generate_water_flow_frames.py` 生成 `water_frame_*`（半透明波纹/岸边泡沫）与 `water_highlight_frame_*`（流纹反光）；运行时底图 → Alpha 水体 → Additive 高亮 → 实体。
+
 ## 为何视觉有遮挡仍能走入？
 
 1. **只认碰撞 PNG**：底图上的树、河水等装饰不会自动挡人；`VillageBaseMap_Collision.png` 该处须为**黑色**才阻挡。

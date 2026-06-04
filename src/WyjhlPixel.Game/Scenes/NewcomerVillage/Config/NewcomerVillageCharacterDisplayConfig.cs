@@ -5,6 +5,10 @@ namespace WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 /// </summary>
 public static class NewcomerVillageCharacterDisplayConfig
 {
-  /// <summary>人物在 640×360 逻辑屏上的目标高度（略大于旧 39.9px，仍远小于建筑）。</summary>
+  /// <summary>
+  /// 人物在 640×360 逻辑屏上的目标高度；缩放统一为
+  /// <c>LogicalDisplayHeightPixels ÷ 当前帧源矩形高度</c>
+  /// （见 <see cref="NewcomerVillageCharacterWorldScaleProvider"/>）。
+  /// </summary>
   public const int LogicalDisplayHeightPixels = 44;
 }
