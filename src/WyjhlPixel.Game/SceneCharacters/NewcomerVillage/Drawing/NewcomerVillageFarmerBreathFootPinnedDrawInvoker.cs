@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using WyjhlPixel.Core.Camera;
+using WyjhlPixel.Game.SceneCharacters.Common;
 using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Drawing;
@@ -35,6 +36,7 @@ internal static class NewcomerVillageFarmerBreathFootPinnedDrawInvoker
   {
     var origin = NewcomerVillageFarmerSpriteTrimFootOriginProvider.Get(frameIndex);
     var pos = CameraPositionSnapper.Snap(worldFeet, cameraZoom);
-    spriteBatch.Draw(texture, pos, source, color, 0f, origin, scale, SpriteEffects.None, layerDepth);
+    float drawScale = SceneCharacterFootPinnedDrawScaleSnapper.Snap(scale, cameraZoom);
+    spriteBatch.Draw(texture, pos, source, color, 0f, origin, drawScale, SpriteEffects.None, layerDepth);
   }
 }

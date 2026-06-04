@@ -7,12 +7,12 @@ namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 /// </summary>
 public static class NewcomerVillageFarmerSpriteTrimFrameRects
 {
-  /// <summary>三帧绝对源矩形（X 已含 0/512/1024 列偏移）。</summary>
+  /// <summary>三帧绝对源矩形（抠图后实测，三帧在 1536×1024 中非等宽分布）。</summary>
   public static readonly Rectangle[] TextureRects =
   {
-    new(102, 256, 365, 494),
-    new(541, 246, 407, 504),
-    new(1049, 256, 371, 494),
+    new(335, 364, 227, 293),
+    new(616, 363, 242, 294),
+    new(941, 364, 231, 293),
   };
 
   /// <summary>

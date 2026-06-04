@@ -18,8 +18,8 @@ public static class PlayerCircleCollider
   /// <returns>圆心世界坐标。</returns>
   public static Vector2 CenterFromFeet(Vector2 feetBottomCenter)
   {
-    float oy = NewcomerVillagePlayerPhysicsConfig.CircleCenterOffsetY;
-    return new Vector2(feetBottomCenter.X, feetBottomCenter.Y + oy);
+    return MapCircleFeetCollider.CenterFromFeet(
+      feetBottomCenter, Radius, NewcomerVillagePlayerPhysicsConfig.CircleCenterOffsetY);
   }
 
   /// <summary>
@@ -29,7 +29,7 @@ public static class PlayerCircleCollider
   /// <returns>底边中心。</returns>
   public static Vector2 FeetFromCenter(Vector2 center)
   {
-    float oy = NewcomerVillagePlayerPhysicsConfig.CircleCenterOffsetY;
-    return new Vector2(center.X, center.Y - oy);
+    return MapCircleFeetCollider.FeetFromCenter(
+      center, NewcomerVillagePlayerPhysicsConfig.CircleCenterOffsetY);
   }
 }

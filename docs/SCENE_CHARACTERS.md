@@ -8,7 +8,7 @@
 
 ```
 src/WyjhlPixel.Game/SceneCharacters/
-├─ Common/                 # 跨场景复用：摆放条目、呼吸动画、与主角等高缩放、底边中心绘制
+├─ Common/                 # 跨场景复用：摆放、NPC 待机动画、缩放、脚底绘制
 └─ NewcomerVillage/        # 新手村场景人物（配置、纹理处理、绘制分发、动画状态）
    ├─ Config/
    ├─ Drawing/
@@ -18,32 +18,70 @@ src/WyjhlPixel.Game/SceneCharacters/
 
 后续新场景（例如 `MainCity/`）在 `SceneCharacters/` 下新增同名文件夹，并在该场景的 `WorldDrawer` / 深度队列中注册本场景 `*SceneCharacterPlacements`。
 
+## NPC 待机动画（全项目统一）
+
+**入口**：`SceneCharacterNpcAnimationDrawer.Draw`  
+**规格**：`SceneCharacterNpcAnimationSpec` + `SceneCharacterNpcAnimationSpecFactory`  
+**默认效果**：插帧 Hold（`0,0→1,1→…→n,n→…→0,0`，硬切、无叠化）
+
+### 新 NPC 接入步骤
+
+1. 精灵表横向多帧 + 各帧裁剪/脚点配置（参考农夫 `*FarmerSprite*`）。
+2. 在场景 `Config` 中提供动画规格，例如：
+   ```csharp
+   public static SceneCharacterNpcAnimationSpec Spec =>
+     SceneCharacterNpcAnimationSpecFactory.CreateStandardBreath(MyNpcSpriteConfig.FrameCount);
+   ```
+3. 场景 `*Drawer` 中调用：
+   ```csharp
+   SceneCharacterNpcAnimationDrawer.Draw(
+     spriteBatch, elapsedSeconds, MyNpcBreathAnimationConfig.Spec,
+     worldBottomCenter, cameraZoom, layerDepth,
+     (batch, frame, alpha, feet, zoom, depth) =>
+       MyNpcFrameDrawer.Draw(batch, texture, frame, feet, zoom, depth, alpha));
+   ```
+4. 若精灵表已含手绘中间帧，使用：
+   `SceneCharacterNpcAnimationSpecFactory.CreateInterpHoldSequence(new[] { 0,0,1,1,2,2, … })`
+
+### 切换方式（`SceneCharacterBreathTransitionMode`）
+
+| 模式 | 说明 |
+|------|------|
+| `InterpHold`（默认） | 关键帧各多停一步，硬切 |
+| `HardCut` | 往返各帧只停一次 |
+| `Crossfade` | Hold + 叠化过渡（易重影） |
+
+全局默认参数：`SceneCharacterNpcAnimationDefaults`。
+
 ## 资源
 
 | 键 | 路径 |
 |----|------|
 | 农夫 | `Content/Sprites/NewcomerVillage/farmer.png` |
+| 农妇 | `Content/Sprites/NewcomerVillage/woman-farmer.jpg`（1248×832，S115） |
 
 在 `Content.mgcb` 登记后，由 `NewcomerVillageSceneCharacterContentKeys` 引用。
 
-## 农夫（预览）
+## 农夫 / 农妇（预览）
 
-- **动画**：3×512×1024 列；**硬切**（默认，无叠化）`0→1→2→1→0`；备选 `TransitionMode=Crossfade`。
-- **裁剪/脚点**：`NewcomerVillageFarmerSpriteConfig`（素材更新后需与 PNG 同步）。
+| NPC | 区块 | Id |
+|-----|------|-----|
+| 农夫 | S080 | `NewcomerVillageSceneCharacterIds.Farmer` |
+| 农妇 | S115 | `NewcomerVillageSceneCharacterIds.WomanFarmer` |
+
+## 农夫（S080）
+
+- **动画**：经 `SceneCharacterNpcAnimationDrawer`（`NewcomerVillageFarmerBreathAnimationConfig.Spec`）。
+- **裁剪/脚点**：`NewcomerVillageFarmerSpriteConfig` / `NewcomerVillageFarmerSpriteTrimFrameRects`（素材更新后需与 PNG 同步）。
 - **摆放**：区块 **S080** 中心（`NewcomerVillageFarmerPlacementConfig.SectorId = 80`）。
-- **绘制**：`NewcomerVillageFarmerSpriteTrimFrameRects`（绝对纹理坐标，含列偏移）+ 脚底锚定原点 + 统一 `scale=44÷504`；固定 `WorldBottomCenter`。勿用整列 `512×1024` 或 `44÷1024`。
-- **碰撞**：`NewcomerVillageFarmerCollisionConfig` 圆形阻挡，主角不可穿过。
-- **呈现**：`FillPresentationToWindow=true` 时离屏画面 **铺满窗口**（PointClamp，无黑边）；关闭后退回整数倍居中（可留黑边）。
-- **过渡**（`NewcomerVillageFarmerBreathAnimationConfig.TransitionMode`）：
-
-| 模式 | 说明 | 推荐 |
-|------|------|------|
-| `HardCut`（默认） | 仅 Hold，瞬间切帧 | 像素风常用 |
-| `Crossfade` | 相邻帧 Alpha 叠化 | 易重影，不推荐 |
-
-其它常见做法（未实现）：加中间过渡帧美术、拉长 Hold 重复步（如 `0,0,1,1,2,2,1,1`）、整图缩放 tween（仍会糊）。
-- **排序**：与建筑/主角同一 `WorldDepthDrawQueueBuilder` 队列，类型 `WorldDepthDrawKind.SceneCharacter`。
+- **绘制**：抠图后实测矩形 + 脚底锚定 + `scale=44÷294`；**勿**对加载纹理做列平移。
+- **碰撞**：`NewcomerVillageFarmerCollisionConfig` 圆形阻挡。
+- **排序**：`WorldDepthDrawQueueBuilder`，类型 `WorldDepthDrawKind.SceneCharacter`。
 
 ## 调试
 
-按 **G** 打开区块网格，走到 S080 附近对比农夫与主角身高、遮挡关系。
+按 **G** 打开区块网格，走到 S080 / S115 附近对比 NPC 与主角身高、遮挡关系。
+
+## 农妇（S115）
+
+与农夫相同：`SceneCharacterNpcAnimationDrawer`、插帧 Hold、44 逻辑像素高、圆形阻挡。配置前缀 `NewcomerVillageWomanFarmer*`。

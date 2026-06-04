@@ -19,4 +19,7 @@ public enum WorldDepthDrawKind
 
   /// <summary>场景 NPC（与主角同队列按 Y 排序）。</summary>
   SceneCharacter = 4,
+
+  /// <summary>自由行走 NPC（乞丐老人）。</summary>
+  WalkingNpc = 5,
 }

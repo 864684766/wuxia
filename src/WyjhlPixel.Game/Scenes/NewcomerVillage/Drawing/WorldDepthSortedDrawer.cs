@@ -1,5 +1,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using WyjhlPixel.Game.SceneCharacters.Common;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.WalkingNpc;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Player;
 
@@ -23,8 +25,10 @@ public static class WorldDepthSortedDrawer
   /// <param name="userRole">主角纹理。</param>
   /// <param name="playerState">主角状态。</param>
   /// <param name="sceneCharacters">场景人物摆放。</param>
-  /// <param name="farmerTexture">农夫纹理。</param>
+  /// <param name="sceneCharacterTextures">场景人物纹理集。</param>
   /// <param name="sceneCharacterElapsed">各人物动画秒数。</param>
+  /// <param name="walkingNpcTexture">行走 NPC 纹理（可选）。</param>
+  /// <param name="walkingNpcState">行走 NPC 状态（可选）。</param>
   /// <param name="cameraZoom">相机缩放。</param>
   public static void Draw(
     SpriteBatch spriteBatch,
@@ -37,15 +41,18 @@ public static class WorldDepthSortedDrawer
     Texture2D userRole,
     NewcomerVillagePlayerState playerState,
     SceneCharacterPlacementEntry[] sceneCharacters,
-    Texture2D farmerTexture,
+    NewcomerVillageSceneCharacterTextures sceneCharacterTextures,
     float[] sceneCharacterElapsed,
+    Texture2D? walkingNpcTexture,
+    QgrwzNpcState? walkingNpcState,
     float cameraZoom)
   {
     foreach (var entry in entries)
     {
       DrawOneEntry(spriteBatch, buildingShadow, entry, placements, chests,
         buildSprites, chestTexture, userRole, playerState,
-        sceneCharacters, farmerTexture, sceneCharacterElapsed, cameraZoom);
+        sceneCharacters, sceneCharacterTextures, sceneCharacterElapsed,
+        walkingNpcTexture, walkingNpcState, cameraZoom);
     }
   }
 
@@ -60,15 +67,19 @@ public static class WorldDepthSortedDrawer
     Texture2D userRole,
     NewcomerVillagePlayerState playerState,
     SceneCharacterPlacementEntry[] sceneCharacters,
-    Texture2D farmerTexture,
+    NewcomerVillageSceneCharacterTextures sceneCharacterTextures,
     float[] sceneCharacterElapsed,
+    Texture2D? walkingNpcTexture,
+    QgrwzNpcState? walkingNpcState,
     float cameraZoom)
   {
     if (entry.Kind == WorldDepthDrawKind.Player)
       DrawPlayer(spriteBatch, userRole, playerState, entry, cameraZoom);
     else if (entry.Kind == WorldDepthDrawKind.SceneCharacter)
-      DrawSceneCharacter(spriteBatch, farmerTexture, sceneCharacters,
+      DrawSceneCharacter(spriteBatch, sceneCharacterTextures, sceneCharacters,
         sceneCharacterElapsed, entry, cameraZoom);
+    else if (entry.Kind == WorldDepthDrawKind.WalkingNpc)
+      DrawWalkingNpc(spriteBatch, walkingNpcTexture, walkingNpcState, entry, cameraZoom);
     else if (entry.Kind == WorldDepthDrawKind.Chest)
       DrawChest(spriteBatch, chestTexture, chests, entry);
     else if (entry.Kind == WorldDepthDrawKind.BuildingShadow)
@@ -79,14 +90,14 @@ public static class WorldDepthSortedDrawer
 
   private static void DrawSceneCharacter(
     SpriteBatch spriteBatch,
-    Texture2D farmerTexture,
+    NewcomerVillageSceneCharacterTextures textures,
     SceneCharacterPlacementEntry[] placements,
     float[] elapsedByIndex,
     WorldDepthDrawEntry entry,
     float cameraZoom)
   {
     WorldDepthSortedDrawerSceneCharacter.Draw(
-      spriteBatch, farmerTexture, placements, elapsedByIndex, entry, cameraZoom);
+      spriteBatch, textures, placements, elapsedByIndex, entry, cameraZoom);
   }
 
   private static void DrawBuildingShadow(
@@ -134,5 +145,18 @@ public static class WorldDepthSortedDrawer
   {
     UserRoleDrawer.DrawWithDepth(
       spriteBatch, userRole, playerState, entry.LayerDepth, cameraZoom);
+  }
+
+  private static void DrawWalkingNpc(
+    SpriteBatch spriteBatch,
+    Texture2D? texture,
+    QgrwzNpcState? state,
+    WorldDepthDrawEntry entry,
+    float cameraZoom)
+  {
+    if (texture is null || state is null)
+      return;
+    QgrwzNpcDrawer.Draw(
+      spriteBatch, texture, state, cameraZoom, entry.LayerDepth);
   }
 }

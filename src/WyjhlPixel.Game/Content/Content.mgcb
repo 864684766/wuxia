@@ -60,6 +60,22 @@
 /processorParam:TextureFilter=Point
 /build:Sprites/NewcomerVillage/farmer.png
 
+#begin Sprites/NewcomerVillage/woman-farmer.jpg
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/woman-farmer.jpg
+
+#begin Sprites/NewcomerVillage/qgrwz.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyEnabled=False
+/processorParam:PremultiplyAlpha=False
+/processorParam:TextureFilter=Point
+/build:Sprites/NewcomerVillage/qgrwz.png
+
 #begin Sprites/Common/Chest_SpriteSheet.png
 /importer:TextureImporter
 /processor:TextureProcessor

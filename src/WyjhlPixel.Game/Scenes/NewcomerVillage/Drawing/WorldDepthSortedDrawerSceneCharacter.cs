@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework.Graphics;
 using WyjhlPixel.Game.SceneCharacters.Common;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Drawing;
 
 namespace WyjhlPixel.Game.Scenes.NewcomerVillage.Drawing;
@@ -13,14 +14,14 @@ internal static class WorldDepthSortedDrawerSceneCharacter
   /// 绘制一名场景人物。
   /// </summary>
   /// <param name="spriteBatch">批绘制器。</param>
-  /// <param name="farmerTexture">农夫纹理。</param>
+  /// <param name="textures">场景人物纹理集。</param>
   /// <param name="placements">摆放列表。</param>
   /// <param name="elapsedByIndex">各人物动画秒数。</param>
   /// <param name="entry">队列项。</param>
   /// <param name="cameraZoom">相机缩放。</param>
   internal static void Draw(
     SpriteBatch spriteBatch,
-    Texture2D farmerTexture,
+    NewcomerVillageSceneCharacterTextures textures,
     SceneCharacterPlacementEntry[] placements,
     float[] elapsedByIndex,
     WorldDepthDrawEntry entry,
@@ -29,6 +30,6 @@ internal static class WorldDepthSortedDrawerSceneCharacter
     var placement = placements[entry.ItemIndex];
     float elapsed = elapsedByIndex[entry.ItemIndex];
     NewcomerVillageSceneCharacterDrawDispatcher.Draw(
-      spriteBatch, farmerTexture, placement, elapsed, entry.LayerDepth, cameraZoom);
+      spriteBatch, textures, placement, elapsed, entry.LayerDepth, cameraZoom);
   }
 }

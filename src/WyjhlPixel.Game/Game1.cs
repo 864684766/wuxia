@@ -8,8 +8,10 @@ using WyjhlPixel.Core.Scenes;
 using WyjhlPixel.Game.Scenes.NewcomerVillage;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Drawing;
+using WyjhlPixel.Game.SceneCharacters.Common;
 using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Drawing;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.WalkingNpc.Config;
 
 namespace WyjhlPixel.Game;
 
@@ -27,7 +29,8 @@ public class Game1 : PixelGameBase
     private Texture2D _userRole = null!;
     private Texture2D _chest = null!;
     private Texture2D _foregroundOverlay = null!;
-    private Texture2D _farmer = null!;
+    private NewcomerVillageSceneCharacterTextures _sceneCharacterTextures;
+    private Texture2D _qgrwzTexture = null!;
     private readonly InputState _input = new();
     private readonly SceneStack _scenes = new();
 
@@ -63,7 +66,16 @@ public class Game1 : PixelGameBase
             GraphicsDevice);
         var farmerRaw = Content.Load<Texture2D>(
             NewcomerVillageSceneCharacterContentKeys.Farmer);
-        _farmer = FarmerTextureProcessor.Process(farmerRaw, GraphicsDevice);
+        var farmer = FarmerTextureProcessor.Process(farmerRaw, GraphicsDevice);
+        var womanFarmerRaw = Content.Load<Texture2D>(
+            NewcomerVillageSceneCharacterContentKeys.WomanFarmer);
+        var womanFarmer = SceneCharacterSpriteTextureProcessor.Process(
+            womanFarmerRaw, GraphicsDevice);
+        _sceneCharacterTextures = new NewcomerVillageSceneCharacterTextures(
+            farmer, womanFarmer);
+        var qgrwzRaw = Content.Load<Texture2D>(QgrwzNpcContentKeys.Sprite);
+        _qgrwzTexture = SceneCharacterSpriteTextureProcessor.Process(
+            qgrwzRaw, GraphicsDevice);
 
         _scenes.Replace(new NewcomerVillageScene(
             this,
@@ -76,7 +88,8 @@ public class Game1 : PixelGameBase
             _userRole,
             _chest,
             _foregroundOverlay,
-            _farmer));
+            _sceneCharacterTextures,
+            _qgrwzTexture));
     }
 
     protected override void Update(GameTime gameTime)

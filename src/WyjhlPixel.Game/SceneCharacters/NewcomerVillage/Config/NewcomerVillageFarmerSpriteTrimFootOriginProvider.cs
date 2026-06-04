@@ -4,7 +4,7 @@ using WyjhlPixel.Game.SceneCharacters.Common;
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 
 /// <summary>
-/// 农夫裁剪矩形内脚底原点（列内脚点 − 裁剪左上角）。
+/// 农夫裁剪矩形内脚底原点（纹理绝对脚点 − 裁剪左上角）。
 /// </summary>
 public static class NewcomerVillageFarmerSpriteTrimFootOriginProvider
 {
@@ -17,8 +17,6 @@ public static class NewcomerVillageFarmerSpriteTrimFootOriginProvider
   {
     var trim = NewcomerVillageFarmerSpriteTrimFrameRects.Get(frameIndex);
     var foot = NewcomerVillageFarmerSpriteConfig.GetFootPivot(frameIndex);
-    int footTextureX = SceneCharacterColumnLocalFootTextureXResolver.Resolve(
-      foot.OriginX, frameIndex, NewcomerVillageFarmerSpriteConfig.ColumnWidthPixels);
-    return new Vector2(footTextureX - trim.X, foot.OriginY - trim.Y);
+    return new Vector2(foot.OriginX - trim.X, foot.OriginY - trim.Y);
   }
 }

@@ -19,6 +19,12 @@ public sealed class NewcomerVillagePlayerController
   /// <summary>主角状态。</summary>
   public NewcomerVillagePlayerState State => _state;
 
+  /// <summary>是否允许玩家移动（对话时关闭）。</summary>
+  public bool MovementEnabled { get; set; } = true;
+
+  /// <summary>行走 NPC 脚底阻挡（由场景每帧注入）。</summary>
+  public Vector2? WalkingNpcBlockFeet { get; set; }
+
   /// <summary>
   /// 创建主角控制器。
   /// </summary>
@@ -55,13 +61,16 @@ public sealed class NewcomerVillagePlayerController
 
   private void ApplyMovement(float deltaSeconds)
   {
+    if (!MovementEnabled)
+      return;
     var dir = NewcomerVillagePlayerInputReader.ReadMoveDirection(_input);
     _state.IsMoving = dir != Vector2.Zero;
     if (!_state.IsMoving)
       return;
     UpdateFacing(dir);
     var delta = dir * NewcomerVillagePlayerConfig.MoveSpeed * deltaSeconds;
-    NewcomerVillagePlayerMovementApplier.Apply(_state, _physics, delta);
+    NewcomerVillagePlayerMovementApplier.Apply(
+      _state, _physics, delta, WalkingNpcBlockFeet);
   }
 
   private void UpdateFacing(Vector2 dir)

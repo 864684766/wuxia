@@ -6,5 +6,5 @@ namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 public static class NewcomerVillageFarmerSpriteTrimReferenceHeightConfig
 {
   /// <summary>三帧裁剪矩形最大高度（实测）。</summary>
-  public const int ReferenceTrimHeightPixels = 504;
+  public const int ReferenceTrimHeightPixels = 294;
 }

@@ -7,4 +7,7 @@ public static class NewcomerVillageSceneCharacterIds
 {
   /// <summary>农夫（呼吸待机动画）。</summary>
   public const int Farmer = 1;
+
+  /// <summary>农妇（呼吸待机动画，S115）。</summary>
+  public const int WomanFarmer = 2;
 }

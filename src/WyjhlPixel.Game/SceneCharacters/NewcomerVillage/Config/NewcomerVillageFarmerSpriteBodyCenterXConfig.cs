@@ -6,7 +6,8 @@ namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 public static class NewcomerVillageFarmerSpriteBodyCenterXConfig
 {
   /// <summary>各帧躯体中心 X（列内像素）。</summary>
-  public static readonly int[] BodyCenterXPixels = { 271, 224, 192 };
+  /// <summary>各帧躯体中心 X（纹理绝对坐标）。</summary>
+  public static readonly int[] BodyCenterXPixels = { 448, 736, 1056 };
 
   /// <summary>
   /// 取帧躯体中心 X。

@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 
 namespace WyjhlPixel.Game.Scenes.NewcomerVillage.Navigation.Physics;
 
@@ -19,27 +20,50 @@ public static class CircleObstacleMovementSolver
     Vector2 delta,
     MapPhysicsCollisionWorld world)
   {
-    var safeCenter = PlayerCircleCollider.CenterFromFeet(feetBottomCenter);
-    var candidate = ApplyDeltaWithSlide(safeCenter, delta, world);
-    var finalCenter = ApplyGridBackstop(safeCenter, candidate, world);
-    return PlayerCircleCollider.FeetFromCenter(finalCenter);
+    return TryMoveFeet(
+      feetBottomCenter,
+      delta,
+      world,
+      PlayerCircleCollider.Radius,
+      NewcomerVillagePlayerPhysicsConfig.CircleCenterOffsetY);
+  }
+
+  /// <summary>
+  /// 尝试移动底边中心（可配置圆形碰撞体，供行走 NPC 等复用）。
+  /// </summary>
+  public static Vector2 TryMoveFeet(
+    Vector2 feetBottomCenter,
+    Vector2 delta,
+    MapPhysicsCollisionWorld world,
+    float circleRadius,
+    float circleCenterOffsetY)
+  {
+    var safeCenter = MapCircleFeetCollider.CenterFromFeet(
+      feetBottomCenter, circleRadius, circleCenterOffsetY);
+    var candidate = ApplyDeltaWithSlide(safeCenter, delta, world, circleRadius);
+    var finalCenter = ApplyGridBackstop(safeCenter, candidate, world, circleRadius, circleCenterOffsetY);
+    return MapCircleFeetCollider.FeetFromCenter(finalCenter, circleCenterOffsetY);
   }
 
   private static Vector2 ApplyDeltaWithSlide(
     Vector2 center,
     Vector2 delta,
-    MapPhysicsCollisionWorld world)
+    MapPhysicsCollisionWorld world,
+    float radius)
   {
-    float r = PlayerCircleCollider.Radius;
     return CircleObstacleCombinedDeltaSlideSolver.Resolve(
-      center, delta, r, world);
+      center, delta, radius, world);
   }
 
   private static Vector2 ApplyGridBackstop(
     Vector2 previousSafeCenter,
     Vector2 candidateCenter,
-    MapPhysicsCollisionWorld world)
+    MapPhysicsCollisionWorld world,
+    float radius,
+    float centerOffsetY)
   {
+    _ = radius;
+    _ = centerOffsetY;
     return CircleObstacleMovementBackstopResolver.Resolve(
       previousSafeCenter, candidateCenter, world);
   }

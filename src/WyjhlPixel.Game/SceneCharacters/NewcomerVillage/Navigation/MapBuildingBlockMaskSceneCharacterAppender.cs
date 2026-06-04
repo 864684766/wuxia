@@ -25,9 +25,10 @@ public static class MapBuildingBlockMaskSceneCharacterAppender
     SceneCharacterPlacementEntry entry,
     int tileSize)
   {
-    if (entry.CharacterId != NewcomerVillageSceneCharacterIds.Farmer)
+    float radius = NewcomerVillageSceneCharacterCollisionRadiusResolver.Resolve(
+      entry.CharacterId);
+    if (radius <= 0f)
       return;
-    float radius = NewcomerVillageFarmerCollisionConfig.CircleRadiusWorldPixels;
     MapSceneCharacterCircleTileMarker.Mark(
       mask, entry.WorldBottomCenter, radius, tileSize);
   }

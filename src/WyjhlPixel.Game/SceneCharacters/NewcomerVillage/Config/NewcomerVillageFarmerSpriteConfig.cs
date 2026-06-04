@@ -16,15 +16,15 @@ public static class NewcomerVillageFarmerSpriteConfig
   /// <summary>单帧列高。</summary>
   public const int ColumnHeightPixels = 1024;
 
-  /// <summary>各帧不透明躯体高度（仅文档/调试；缩放见 UniformScaleConfig）。</summary>
-  public static readonly int[] BodyHeightPixels = { 487, 500, 485 };
+  /// <summary>各帧不透明躯体高度（抠图后实测；缩放见 TrimReferenceHeight）。</summary>
+  public static readonly int[] BodyHeightPixels = { 293, 294, 293 };
 
-  /// <summary>各帧脚底锚点（列内实测，与 PNG 一致）。</summary>
+  /// <summary>各帧脚底锚点（纹理绝对坐标，与 PNG 实测一致）。</summary>
   public static readonly SceneCharacterSpriteFramePivotEntry[] FootPivots =
   {
-    new(293, 733),
-    new(245, 734),
-    new(204, 733),
+    new(448, 656),
+    new(736, 656),
+    new(1056, 656),
   };
 
   /// <summary>三帧源矩形（整列裁剪）。</summary>

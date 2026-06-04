@@ -1,5 +1,6 @@
 using System;
 using WyjhlPixel.Game.SceneCharacters.Common;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.WalkingNpc;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Player;
 
@@ -17,17 +18,20 @@ public static class WorldDepthDrawQueueBuilder
   /// <param name="chests">宝箱列表。</param>
   /// <param name="playerState">主角状态。</param>
   /// <param name="sceneCharacters">场景人物摆放。</param>
+  /// <param name="walkingNpc">行走 NPC（可选）。</param>
   /// <returns>排序后的绘制项。</returns>
   public static WorldDepthDrawEntry[] Build(
     BuildingPlacementEntry[] placements,
     TreasureChestEntry[] chests,
     NewcomerVillagePlayerState playerState,
-    SceneCharacterPlacementEntry[] sceneCharacters)
+    SceneCharacterPlacementEntry[] sceneCharacters,
+    QgrwzNpcState? walkingNpc = null)
   {
     int buildingCount = placements.Length;
     int shadowCount = ResolveShadowEntryCount(buildingCount);
     int npcCount = sceneCharacters.Length;
-    int total = shadowCount + buildingCount + chests.Length + npcCount + 1;
+    int walkerCount = walkingNpc is null ? 0 : 1;
+    int total = shadowCount + buildingCount + chests.Length + npcCount + walkerCount + 1;
     var entries = new WorldDepthDrawEntry[total];
     FillBuildingShadows(entries, 0, placements, shadowCount);
     FillBuildings(entries, shadowCount, placements);
@@ -36,6 +40,9 @@ public static class WorldDepthDrawQueueBuilder
     int npcOffset = chestOffset + chests.Length;
     WorldDepthDrawQueueBuilderSceneCharacterFill.Fill(
       entries, npcOffset, sceneCharacters);
+    int walkerOffset = npcOffset + npcCount;
+    if (walkingNpc is not null)
+      FillWalkingNpc(entries, walkerOffset, walkingNpc);
     FillPlayer(entries, total - 1, playerState, placements);
     Array.Sort(entries, WorldDepthDrawEntryComparer.Compare);
     return entries;
@@ -108,6 +115,18 @@ public static class WorldDepthDrawQueueBuilder
     float depth = WorldDepthLayerMapper.FromWorldY(
       sortY, NewcomerVillageMapConfig.MapHeight);
     return new WorldDepthDrawEntry(sortY, depth, WorldDepthDrawKind.Chest, index);
+  }
+
+  private static void FillWalkingNpc(
+    WorldDepthDrawEntry[] entries,
+    int index,
+    QgrwzNpcState walkingNpc)
+  {
+    float sortY = walkingNpc.DisplayPosition.Y;
+    float depth = WorldDepthLayerMapper.FromWorldY(
+      sortY, NewcomerVillageMapConfig.MapHeight);
+    entries[index] = new WorldDepthDrawEntry(
+      sortY, depth, WorldDepthDrawKind.WalkingNpc, 0);
   }
 
   private static void FillPlayer(

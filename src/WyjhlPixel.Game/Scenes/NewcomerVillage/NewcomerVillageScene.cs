@@ -13,6 +13,9 @@ using WyjhlPixel.Game.Scenes.NewcomerVillage.Navigation.Debug;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Navigation.Physics;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Player;
 using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Animation;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.WalkingNpc;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.WalkingNpc.Dialogue;
 
 namespace WyjhlPixel.Game.Scenes.NewcomerVillage;
 
@@ -31,10 +34,12 @@ public sealed class NewcomerVillageScene : IScene
   private readonly Texture2D _userRole;
   private readonly Texture2D _chest;
   private readonly Texture2D _foregroundOverlay;
-  private readonly Texture2D _farmer;
+  private readonly NewcomerVillageSceneCharacterTextures _sceneCharacterTextures;
+  private readonly Texture2D _qgrwzTexture;
   private readonly Camera2D _camera = new();
   private readonly NewcomerVillageWorldDrawer _worldDrawer = new();
   private readonly NewcomerVillageSceneCharacterAnimStateBuffer _sceneCharacterAnim = new();
+  private readonly QgrwzNpcController _qgrwzNpc = new();
   private NewcomerVillagePlayerController _playerController = null!;
   private NewcomerVillageWalkabilityOverlay _walkOverlay = null!;
   private MapAnalyzedWalkabilityAnalysisResult _walkAnalysis = null!;
@@ -58,7 +63,8 @@ public sealed class NewcomerVillageScene : IScene
     Texture2D userRole,
     Texture2D chest,
     Texture2D foregroundOverlay,
-    Texture2D farmer)
+    NewcomerVillageSceneCharacterTextures sceneCharacterTextures,
+    Texture2D qgrwzTexture)
   {
     _game = game;
     _input = input;
@@ -70,7 +76,8 @@ public sealed class NewcomerVillageScene : IScene
     _userRole = userRole;
     _chest = chest;
     _foregroundOverlay = foregroundOverlay;
-    _farmer = farmer;
+    _sceneCharacterTextures = sceneCharacterTextures;
+    _qgrwzTexture = qgrwzTexture;
   }
 
   /// <inheritdoc />
@@ -80,6 +87,7 @@ public sealed class NewcomerVillageScene : IScene
     InitWalkability();
     BuildingSpriteOpaqueBottomRowCache.Build(_buildSprites);
     InitPlayer();
+    _qgrwzNpc.Reset();
     _collisionAlignDebug = NewcomerVillageCollisionAlignDebugConfig.EnableOnStart;
     ApplyCollisionAlignPresentation();
   }
@@ -97,7 +105,20 @@ public sealed class NewcomerVillageScene : IScene
     if (_collisionAlignDebug)
       return;
     UpdateSceneCharacters(gameTime);
+    UpdateWalkingNpc(gameTime);
+    _playerController.MovementEnabled = !_qgrwzNpc.IsDialogueActive;
+    _playerController.WalkingNpcBlockFeet = _qgrwzNpc.State.Position;
     _playerController.Update(gameTime);
+  }
+
+  private void UpdateWalkingNpc(GameTime gameTime)
+  {
+    _qgrwzNpc.Update(
+      gameTime,
+      _physicsWorld,
+      _playerController.State.Position,
+      _input,
+      _camera.Zoom);
   }
 
   private void UpdateSceneCharacters(GameTime gameTime)
@@ -157,6 +178,15 @@ public sealed class NewcomerVillageScene : IScene
         spriteBatch,
         _pixel,
         _playerController.State.Position);
+    }
+    if (_qgrwzNpc.IsDialogueActive)
+    {
+      QgrwzNpcDialogueUiDrawer.Draw(
+        spriteBatch,
+        _pixel,
+        _game.InternalWidth,
+        _game.InternalHeight,
+        _qgrwzNpc.Dialogue.Session);
     }
     spriteBatch.End();
   }
@@ -264,9 +294,11 @@ public sealed class NewcomerVillageScene : IScene
       _buildSprites,
       _chest,
       _userRole,
-      _farmer,
+      _sceneCharacterTextures,
       _playerController.State,
       _sceneCharacterAnim,
+      _qgrwzTexture,
+      _qgrwzNpc.State,
       _camera.Zoom);
     ForegroundOverlayDrawer.Draw(spriteBatch, _foregroundOverlay);
     DrawWalkabilityOverlayIfEnabled(spriteBatch);

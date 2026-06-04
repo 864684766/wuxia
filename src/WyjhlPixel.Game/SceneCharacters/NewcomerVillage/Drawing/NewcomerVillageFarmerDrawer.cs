@@ -1,10 +1,12 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using WyjhlPixel.Game.SceneCharacters.Common;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Drawing;
 
 /// <summary>
-/// 绘制农夫（像素清晰管线）。
+/// 绘制农夫（通用 NPC 待机动画 + 本角色单帧裁剪）。
 /// </summary>
 public static class NewcomerVillageFarmerDrawer
 {
@@ -25,7 +27,15 @@ public static class NewcomerVillageFarmerDrawer
     float cameraZoom,
     float layerDepth)
   {
-    NewcomerVillageFarmerBreathSmoothCrossfadeDrawer.Draw(
-      spriteBatch, texture, elapsedSeconds, worldBottomCenter, cameraZoom, layerDepth);
+    SceneCharacterNpcAnimationDrawer.Draw(
+      spriteBatch,
+      elapsedSeconds,
+      NewcomerVillageFarmerBreathAnimationConfig.Spec,
+      worldBottomCenter,
+      cameraZoom,
+      layerDepth,
+      (batch, frame, alpha, feet, zoom, depth) =>
+        NewcomerVillageFarmerBreathCrossfadeFrameDrawer.Draw(
+          batch, texture, frame, feet, zoom, depth, alpha));
   }
 }
