@@ -13,4 +13,7 @@ public static class NewcomerVillageSceneCharacterIds
 
   /// <summary>钓翁（甩竿动画，S124）。</summary>
   public const int FishermanS124 = 3;
+
+  /// <summary>道士（摸胡子动画，S100）。</summary>
+  public const int TaoistS100 = 4;
 }

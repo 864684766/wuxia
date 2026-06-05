@@ -20,5 +20,8 @@ public static class NewcomerVillageSceneCharacterPlacements
     new(
       NewcomerVillageSceneCharacterIds.FishermanS124,
       NewcomerVillageFishermanS124WorldPositionBuilder.Build()),
+    new(
+      NewcomerVillageSceneCharacterIds.TaoistS100,
+      NewcomerVillageTaoistS100WorldPositionBuilder.Build()),
   };
 }

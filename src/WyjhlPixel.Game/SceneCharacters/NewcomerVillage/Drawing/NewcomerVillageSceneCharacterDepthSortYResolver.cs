@@ -7,16 +7,13 @@ namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Drawing;
 /// </summary>
 public static class NewcomerVillageSceneCharacterDepthSortYResolver
 {
-  /// <summary>人物相对脚点略延后绘制，避免被建筑贴图盖住。</summary>
-  private const float DrawInFrontBias = 18f;
-
   /// <summary>
-  /// 解析排序 Y。
+  /// 解析排序 Y（脚底世界 Y，与主角同一基准，避免错误叠在主角前）。
   /// </summary>
   /// <param name="worldBottomCenter">世界底边中心。</param>
   /// <returns>排序 Y。</returns>
   public static float Resolve(Vector2 worldBottomCenter)
   {
-    return worldBottomCenter.Y + DrawInFrontBias;
+    return worldBottomCenter.Y;
   }
 }

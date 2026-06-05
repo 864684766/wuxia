@@ -20,6 +20,8 @@ public static class NewcomerVillageSceneCharacterCollisionRadiusResolver
         NewcomerVillageWomanFarmerCollisionConfig.CircleRadiusWorldPixels,
       NewcomerVillageSceneCharacterIds.FishermanS124 =>
         NewcomerVillageFishermanS124CollisionConfig.CircleRadiusWorldPixels,
+      NewcomerVillageSceneCharacterIds.TaoistS100 =>
+        NewcomerVillageTaoistS100CollisionConfig.CircleRadiusWorldPixels,
       _ => 0f,
     };
   }

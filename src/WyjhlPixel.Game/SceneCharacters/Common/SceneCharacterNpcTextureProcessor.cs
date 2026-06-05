@@ -33,6 +33,102 @@ public static class SceneCharacterNpcTextureProcessor
     return Process(source, device, SceneCharacterNpcKeyMode.ConservativeWhiteKey);
   }
 
+  /// <summary>
+  /// 白底精灵表：抠边缘连通白底并填孔，不剥光晕（避免帧缝向内侵蚀白发）。
+  /// </summary>
+  public static Texture2D ProcessInteriorWhitePreservingNoHalo(Texture2D source, GraphicsDevice device)
+  {
+    return ProcessWhiteBackgroundHairSafe(source, device);
+  }
+
+  /// <summary>
+  /// 白底或透明底 + 白发/白须 NPC：自动识别底图，抠白后多遍填孔，不剥光晕、不扫描线掏空。
+  /// </summary>
+  public static Texture2D ProcessWhiteBackgroundHairSafe(Texture2D source, GraphicsDevice device)
+  {
+    var pixels = ReadPixels(source);
+    int w = source.Width;
+    int h = source.Height;
+    bool[] authorTransparent = SceneCharacterAuthorTransparencyPreserver.Capture(pixels);
+    bool hasAuthorTransparency = HasAnyAuthorTransparency(authorTransparent);
+    float transparentRatio = CountTransparentRatio(pixels);
+
+    if (transparentRatio > 0.02f)
+    {
+      FillInteriorHolesAggressively(pixels, w, h, authorTransparent, hasAuthorTransparency);
+      UserRoleOpaqueBodyEnforcer.Enforce(pixels);
+      RestoreAuthorTransparencyIfNeeded(pixels, authorTransparent, hasAuthorTransparency);
+      return CreateTexture(device, w, h, pixels);
+    }
+
+    SceneCharacterColoredConnectivityForegroundPreserver.Apply(pixels, w, h);
+    FillInteriorHolesAggressively(pixels, w, h, authorTransparent, hasAuthorTransparency);
+    UserRoleOpaqueBodyEnforcer.Enforce(pixels);
+    RestoreAuthorTransparencyIfNeeded(pixels, authorTransparent, hasAuthorTransparency);
+    return CreateTexture(device, w, h, pixels);
+  }
+
+  private static bool HasAnyAuthorTransparency(bool[] authorTransparent)
+  {
+    for (int i = 0; i < authorTransparent.Length; i++)
+    {
+      if (authorTransparent[i])
+        return true;
+    }
+
+    return false;
+  }
+
+  private static float CountTransparentRatio(Color[] pixels)
+  {
+    int transparent = 0;
+    for (int i = 0; i < pixels.Length; i++)
+    {
+      if (pixels[i].A < SceneCharacterAuthorTransparencyPreserver.TransparentAlphaThreshold)
+        transparent++;
+    }
+
+    return (float)transparent / pixels.Length;
+  }
+
+  private static void FillInteriorHolesAggressively(
+    Color[] pixels,
+    int width,
+    int height,
+    bool[] authorTransparent,
+    bool hasAuthorTransparency)
+  {
+    SceneCharacterForegroundHoleFiller.Fill(pixels, width, height);
+    if (hasAuthorTransparency)
+      SceneCharacterForegroundHoleFiller.Fill(pixels, width, height, authorTransparent);
+    SceneCharacterForegroundHoleFiller.Fill(pixels, width, height);
+  }
+
+  private static void RestoreAuthorTransparencyIfNeeded(
+    Color[] pixels,
+    bool[] authorTransparent,
+    bool hasAuthorTransparency)
+  {
+    if (!hasAuthorTransparency)
+      return;
+    SceneCharacterAuthorTransparencyPreserver.Restore(pixels, authorTransparent);
+  }
+
+  /// <summary>
+  /// 已是透明底的精灵表：仅填体内小孔并强制不透明，避免帧缝光晕向内侵蚀白发。
+  /// </summary>
+  public static Texture2D ProcessPreKeyedTransparent(Texture2D source, GraphicsDevice device)
+  {
+    var pixels = ReadPixels(source);
+    int w = source.Width;
+    int h = source.Height;
+    bool[] authorTransparent = SceneCharacterAuthorTransparencyPreserver.Capture(pixels);
+    SceneCharacterForegroundHoleFiller.Fill(pixels, w, h, authorTransparent);
+    UserRoleOpaqueBodyEnforcer.Enforce(pixels);
+    SceneCharacterAuthorTransparencyPreserver.Restore(pixels, authorTransparent);
+    return CreateTexture(device, w, h, pixels);
+  }
+
   private enum SceneCharacterNpcKeyMode
   {
     Standard,

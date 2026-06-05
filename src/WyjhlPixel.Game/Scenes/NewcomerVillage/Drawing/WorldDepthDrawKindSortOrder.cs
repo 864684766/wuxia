@@ -18,6 +18,10 @@ public static class WorldDepthDrawKindSortOrder
       return 1;
     if (kind == WorldDepthDrawKind.Chest)
       return 2;
-    return 3;
+    if (kind == WorldDepthDrawKind.SceneCharacter)
+      return 3;
+    if (kind == WorldDepthDrawKind.WalkingNpc)
+      return 4;
+    return 5;
   }
 }

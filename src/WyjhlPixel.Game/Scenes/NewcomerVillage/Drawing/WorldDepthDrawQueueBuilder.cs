@@ -43,7 +43,7 @@ public static class WorldDepthDrawQueueBuilder
     int walkerOffset = npcOffset + npcCount;
     if (walkingNpc is not null)
       FillWalkingNpc(entries, walkerOffset, walkingNpc);
-    FillPlayer(entries, total - 1, playerState, placements);
+    FillPlayer(entries, total - 1, playerState, placements, sceneCharacters);
     Array.Sort(entries, WorldDepthDrawEntryComparer.Compare);
     return entries;
   }
@@ -134,10 +134,11 @@ public static class WorldDepthDrawQueueBuilder
     WorldDepthDrawEntry[] entries,
     int playerIndex,
     NewcomerVillagePlayerState playerState,
-    BuildingPlacementEntry[] placements)
+    BuildingPlacementEntry[] placements,
+    SceneCharacterPlacementEntry[] sceneCharacters)
   {
     float sortY = PlayerWorldDepthSortYResolver.Resolve(
-      playerState.DisplayPosition, placements);
+      playerState.DisplayPosition, placements, sceneCharacters);
     float depth = WorldDepthLayerMapper.FromWorldY(
       sortY, NewcomerVillageMapConfig.MapHeight);
     entries[playerIndex] = new WorldDepthDrawEntry(

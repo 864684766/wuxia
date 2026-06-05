@@ -57,6 +57,17 @@ public static class NewcomerVillageSceneCharacterDrawDispatcher
         placement.WorldBottomCenter,
         cameraZoom,
         layerDepth);
+      return;
+    }
+    if (placement.CharacterId == NewcomerVillageSceneCharacterIds.TaoistS100)
+    {
+      NewcomerVillageTaoistS100Drawer.Draw(
+        spriteBatch,
+        textures.TaoistS100,
+        elapsedSeconds,
+        placement.WorldBottomCenter,
+        cameraZoom,
+        layerDepth);
     }
   }
 }

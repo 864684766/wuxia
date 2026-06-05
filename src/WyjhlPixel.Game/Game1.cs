@@ -76,8 +76,12 @@ public class Game1 : PixelGameBase
             NewcomerVillageSceneCharacterContentKeys.FishermanS124);
         var fishermanS124 = FishermanS124TextureProcessor.Process(
             fishermanS124Raw, GraphicsDevice);
+        var taoistS100Raw = Content.Load<Texture2D>(
+            NewcomerVillageSceneCharacterContentKeys.TaoistS100);
+        var taoistS100 = TaoistS100TextureProcessor.Process(
+            taoistS100Raw, GraphicsDevice);
         _sceneCharacterTextures = new NewcomerVillageSceneCharacterTextures(
-            farmer, womanFarmer, fishermanS124);
+            farmer, womanFarmer, fishermanS124, taoistS100);
         var qgrwzRaw = Content.Load<Texture2D>(QgrwzNpcContentKeys.Sprite);
         _qgrwzTexture = QgrwzNpcTextureProcessor.Process(
             qgrwzRaw, GraphicsDevice);
