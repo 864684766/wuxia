@@ -59,6 +59,7 @@ src/WyjhlPixel.Game/SceneCharacters/
 |----|------|
 | 农夫 | `Content/Sprites/NewcomerVillage/farmer.png` |
 | 农妇 | `Content/Sprites/NewcomerVillage/woman-farmer.jpg`（1248×832，S115） |
+| 钓翁 | `Content/Sprites/NewcomerVillage/fisherman-s124.png`（四帧甩竿，S124） |
 
 在 `Content.mgcb` 登记后，由 `NewcomerVillageSceneCharacterContentKeys` 引用。
 
@@ -85,3 +86,10 @@ src/WyjhlPixel.Game/SceneCharacters/
 ## 农妇（S115）
 
 与农夫相同：`SceneCharacterNpcAnimationDrawer`、插帧 Hold、按帧 `44÷裁剪高度` 与主角同高、圆形阻挡。配置前缀 `NewcomerVillageWomanFarmer*`。
+
+## 钓翁（河畔）
+
+- **动画**：四帧甩竿；抛出后在收势帧停顿约 2.5s 再循环（`NewcomerVillageFishermanS124CastAnimationConfig`）。
+- **精灵表**：`fisherman-s124.png`，由 `scripts/build_fisherman_s124_sheet.py` 整理横排。
+- **摆放**：**S046–S058** 中点偏东（靠河，`NewcomerVillageFishermanS124PlacementConfig`）。
+- **缩放**：与主角/NPC 相同（44 逻辑像素高）。

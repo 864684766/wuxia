@@ -3,16 +3,16 @@ using Microsoft.Xna.Framework;
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 
 /// <summary>
-/// 农妇各帧纹理空间裁剪矩形（抠图后实测）。
+/// 农妇各帧纹理空间裁剪矩形（210×140 PNG 实测，脚底 y=94）。
 /// </summary>
 public static class NewcomerVillageWomanFarmerSpriteTrimFrameRects
 {
   /// <summary>三帧绝对源矩形。</summary>
   public static readonly Rectangle[] TextureRects =
   {
-    new(290, 294, 157, 266),
-    new(533, 281, 168, 279),
-    new(788, 296, 162, 264),
+    new(48, 49, 28, 46),
+    new(89, 47, 29, 48),
+    new(132, 49, 30, 46),
   };
 
   /// <summary>

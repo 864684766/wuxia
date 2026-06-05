@@ -5,12 +5,12 @@ namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 /// </summary>
 public static class NewcomerVillageFarmerTextureAlignConfig
 {
-  /// <summary>参考脚点 X（列内像素）。</summary>
-  public const int ReferenceFootX = 423;
+  /// <summary>参考脚点 X（纹理绝对坐标）。</summary>
+  public const int ReferenceFootX = 68;
 
-  /// <summary>参考脚点 Y（列内像素）。</summary>
-  public const int ReferenceFootY = 656;
+  /// <summary>参考脚点 Y（纹理绝对坐标）。</summary>
+  public const int ReferenceFootY = 98;
 
-  /// <summary>呼吸帧最大躯体高度（统一缩放用）。</summary>
-  public const int MaxBodyHeightPixels = 294;
+  /// <summary>呼吸帧最大躯体高度。</summary>
+  public const int MaxBodyHeightPixels = 45;
 }

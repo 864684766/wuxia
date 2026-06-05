@@ -17,5 +17,8 @@ public static class NewcomerVillageSceneCharacterPlacements
     new(
       NewcomerVillageSceneCharacterIds.WomanFarmer,
       NewcomerVillageWomanFarmerWorldPositionBuilder.Build()),
+    new(
+      NewcomerVillageSceneCharacterIds.FishermanS124,
+      NewcomerVillageFishermanS124WorldPositionBuilder.Build()),
   };
 }

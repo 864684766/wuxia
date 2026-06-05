@@ -1,7 +1,7 @@
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.WalkingNpc.Config;
 
 /// <summary>
-/// 乞丐老人精灵表（1254×1254，3×3：下/上/左行走，右向水平翻转）。
+/// 乞丐老人精灵表（230×193，3×3，身体与农夫同高，脚底落地阴影）。
 /// </summary>
 public static class QgrwzNpcSpriteConfig
 {
@@ -12,16 +12,16 @@ public static class QgrwzNpcSpriteConfig
   public const int GridRows = 3;
 
   /// <summary>纹理宽。</summary>
-  public const int TextureWidthPixels = 1254;
+  public const int TextureWidthPixels = 230;
 
   /// <summary>纹理高。</summary>
-  public const int TextureHeightPixels = 1254;
+  public const int TextureHeightPixels = 193;
 
-  /// <summary>单格宽。</summary>
+  /// <summary>单格宽（布局参考）。</summary>
   public const int CellWidthPixels = TextureWidthPixels / GridColumns;
 
-  /// <summary>单格高。</summary>
-  public const int CellHeightPixels = TextureHeightPixels / GridRows;
+  /// <summary>单格高（布局参考，含行间距）。</summary>
+  public const int CellHeightPixels = 69;
 
   /// <summary>每方向行走帧数。</summary>
   public const int FramesPerDirection = 3;

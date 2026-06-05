@@ -46,6 +46,17 @@ public static class NewcomerVillageSceneCharacterDrawDispatcher
         placement.WorldBottomCenter,
         cameraZoom,
         layerDepth);
+      return;
+    }
+    if (placement.CharacterId == NewcomerVillageSceneCharacterIds.FishermanS124)
+    {
+      NewcomerVillageFishermanS124Drawer.Draw(
+        spriteBatch,
+        textures.FishermanS124,
+        elapsedSeconds,
+        placement.WorldBottomCenter,
+        cameraZoom,
+        layerDepth);
     }
   }
 }

@@ -1,24 +1,22 @@
-using Microsoft.Xna.Framework;
-
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 
 /// <summary>
-/// 农妇精灵表（1248×832，三帧横向分布，抠图后实测）。
+/// 农妇精灵表（210×140 PNG，三帧横排，1:1 原图绘制）。
 /// </summary>
 public static class NewcomerVillageWomanFarmerSpriteConfig
 {
   /// <summary>呼吸帧数量。</summary>
   public const int BreathFrameCount = 3;
 
-  /// <summary>各帧不透明躯体高度。</summary>
-  public static readonly int[] BodyHeightPixels = { 266, 279, 264 };
+  /// <summary>各帧躯体高度（实测，不含阴影）。</summary>
+  public static readonly int[] BodyHeightPixels = { 46, 48, 46 };
 
   /// <summary>各帧脚底锚点（纹理绝对坐标）。</summary>
   public static readonly SceneCharacterSpriteFramePivotEntry[] FootPivots =
   {
-    new(368, 559),
-    new(616, 559),
-    new(868, 559),
+    new(61, 94),
+    new(103, 94),
+    new(146, 94),
   };
 
   /// <summary>

@@ -70,7 +70,8 @@ public static class WorldDepthDrawQueueBuilder
     int index)
   {
     float footY = placements[index].WorldPosition.Y;
-    float sortY = BuildingShadowWorldSortYResolver.Resolve(placements[index]);
+    float sortY = BuildingWorldDepthSortYResolver.Resolve(placements[index])
+      - BuildingShadowWorldSortYResolver.SortYEpsilon;
     float buildingDepth = WorldDepthLayerMapper.FromWorldY(
       footY, NewcomerVillageMapConfig.MapHeight);
     float shadowDepth = BuildingShadowLayerDepthResolver.Resolve(buildingDepth);
@@ -91,7 +92,7 @@ public static class WorldDepthDrawQueueBuilder
     BuildingPlacementEntry[] placements,
     int index)
   {
-    float sortY = placements[index].WorldPosition.Y;
+    float sortY = BuildingWorldDepthSortYResolver.Resolve(placements[index]);
     float depth = WorldDepthLayerMapper.FromWorldY(
       sortY, NewcomerVillageMapConfig.MapHeight);
     return new WorldDepthDrawEntry(

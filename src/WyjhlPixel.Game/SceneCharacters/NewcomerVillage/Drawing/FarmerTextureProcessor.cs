@@ -4,7 +4,7 @@ using WyjhlPixel.Game.SceneCharacters.Common;
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Drawing;
 
 /// <summary>
-/// 农夫纹理加载后处理（委托通用场景人物抠图）。
+/// 农夫纹理后处理（与主角相同：抠底 + 去白边光晕，见 <see cref="SceneCharacterNpcTextureProcessor"/>）。
 /// </summary>
 public static class FarmerTextureProcessor
 {

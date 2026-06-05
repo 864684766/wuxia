@@ -7,6 +7,8 @@ namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 /// </summary>
 /// <param name="Farmer">农夫。</param>
 /// <param name="WomanFarmer">农妇。</param>
+/// <param name="FishermanS124">钓翁 S124。</param>
 public readonly record struct NewcomerVillageSceneCharacterTextures(
   Texture2D Farmer,
-  Texture2D WomanFarmer);
+  Texture2D WomanFarmer,
+  Texture2D FishermanS124);

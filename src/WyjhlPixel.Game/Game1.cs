@@ -11,6 +11,7 @@ using WyjhlPixel.Game.Scenes.NewcomerVillage.Drawing;
 using WyjhlPixel.Game.SceneCharacters.Common;
 using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Drawing;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.WalkingNpc;
 using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.WalkingNpc.Config;
 
 namespace WyjhlPixel.Game;
@@ -69,12 +70,16 @@ public class Game1 : PixelGameBase
         var farmer = FarmerTextureProcessor.Process(farmerRaw, GraphicsDevice);
         var womanFarmerRaw = Content.Load<Texture2D>(
             NewcomerVillageSceneCharacterContentKeys.WomanFarmer);
-        var womanFarmer = SceneCharacterSpriteTextureProcessor.Process(
+        var womanFarmer = WomanFarmerTextureProcessor.Process(
             womanFarmerRaw, GraphicsDevice);
+        var fishermanS124Raw = Content.Load<Texture2D>(
+            NewcomerVillageSceneCharacterContentKeys.FishermanS124);
+        var fishermanS124 = FishermanS124TextureProcessor.Process(
+            fishermanS124Raw, GraphicsDevice);
         _sceneCharacterTextures = new NewcomerVillageSceneCharacterTextures(
-            farmer, womanFarmer);
+            farmer, womanFarmer, fishermanS124);
         var qgrwzRaw = Content.Load<Texture2D>(QgrwzNpcContentKeys.Sprite);
-        _qgrwzTexture = SceneCharacterSpriteTextureProcessor.Process(
+        _qgrwzTexture = QgrwzNpcTextureProcessor.Process(
             qgrwzRaw, GraphicsDevice);
         var waterFlowTextures = NewcomerVillageWaterFlowTexturesLoader.Load(Content);
 

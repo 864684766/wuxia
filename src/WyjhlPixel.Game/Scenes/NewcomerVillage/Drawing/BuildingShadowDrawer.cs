@@ -23,6 +23,8 @@ public static class BuildingShadowDrawer
     BuildingPlacementEntry placement,
     float layerDepth)
   {
+    if (NewcomerVillageBuildingShadowSkipConfig.ShouldSkip(placement.SpriteId))
+      return;
     BuildingShadowLayeredSpriteDrawer.Draw(
       spriteBatch, buildSprites, shadowTexture, placement, layerDepth);
   }

@@ -3,23 +3,19 @@ using Microsoft.Xna.Framework;
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.Config;
 
 /// <summary>
-/// 农夫各帧纹理空间裁剪矩形（含列偏移，抠图后实测）。
+/// 农夫各帧裁剪矩形（230×153 精灵表实测）。
 /// </summary>
 public static class NewcomerVillageFarmerSpriteTrimFrameRects
 {
-  /// <summary>三帧绝对源矩形（抠图后实测，三帧在 1536×1024 中非等宽分布）。</summary>
+  /// <summary>三帧呼吸动画源矩形。</summary>
   public static readonly Rectangle[] TextureRects =
   {
-    new(335, 364, 227, 293),
-    new(616, 363, 242, 294),
-    new(941, 364, 231, 293),
+    new(51, 54, 33, 45),
+    new(93, 54, 35, 45),
+    new(141, 54, 34, 45),
   };
 
-  /// <summary>
-  /// 取帧纹理矩形。
-  /// </summary>
-  /// <param name="frameIndex">帧索引。</param>
-  /// <returns>绝对源矩形。</returns>
+  /// <summary>取帧纹理矩形。</summary>
   public static Rectangle Get(int frameIndex)
   {
     return TextureRects[Clamp(frameIndex)];

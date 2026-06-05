@@ -10,4 +10,7 @@ public static class NewcomerVillageSceneCharacterContentKeys
 
   /// <summary>农妇精灵表（三帧呼吸）。</summary>
   public const string WomanFarmer = "Sprites/NewcomerVillage/woman-farmer";
+
+  /// <summary>钓翁 S124 精灵表（四帧甩竿）。</summary>
+  public const string FishermanS124 = "Sprites/NewcomerVillage/fisherman-s124";
 }

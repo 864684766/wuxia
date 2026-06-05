@@ -23,7 +23,7 @@ public static class QgrwzNpcDrawer
     var (source, origin, flip) = QgrwzNpcFrameResolver.Resolve(
       state.Facing, state.AnimColumn);
     var effects = flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-    float scale = QgrwzNpcWorldScaleProvider.Get(source.Height);
+    float scale = QgrwzNpcWorldScaleProvider.Get(state.Facing, state.AnimColumn);
     float drawScale = SceneCharacterFootPinnedDrawScaleSnapper.Snap(scale, cameraZoom);
     var pos = CameraPositionSnapper.Snap(state.DisplayPosition, cameraZoom);
     spriteBatch.Draw(

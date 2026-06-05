@@ -1,17 +1,21 @@
-using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
+using WyjhlPixel.Game.SceneCharacters.NewcomerVillage.WalkingNpc.Config;
 
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.WalkingNpc;
 
 /// <summary>
-/// 乞丐老人世界缩放（按当前帧裁剪高度，与主角同高）。
+/// 乞丐老人世界缩放（230 宽预缩放素材 1:1 原图绘制）。
 /// </summary>
 public static class QgrwzNpcWorldScaleProvider
 {
-  /// <summary>
-  /// 按源矩形高度计算 scale。
-  /// </summary>
-  /// <param name="sourcePixelHeight">当前帧源矩形高度。</param>
-  /// <returns>世界缩放。</returns>
-  public static float Get(int sourcePixelHeight) =>
-    NewcomerVillageCharacterWorldScaleProvider.FromSourceHeight(sourcePixelHeight);
+  /// <summary>按朝向与动画列计算 scale。</summary>
+  public static float Get(QgrwzNpcFacing facing, int animColumn)
+  {
+    int row = facing switch
+    {
+      QgrwzNpcFacing.Up => QgrwzNpcSpriteConfig.UpRowIndex,
+      QgrwzNpcFacing.Left or QgrwzNpcFacing.Right => QgrwzNpcSpriteConfig.LeftRowIndex,
+      _ => QgrwzNpcSpriteConfig.DownRowIndex,
+    };
+    return QgrwzNpcWorldScaleFromTrimProvider.Get(row, animColumn);
+  }
 }

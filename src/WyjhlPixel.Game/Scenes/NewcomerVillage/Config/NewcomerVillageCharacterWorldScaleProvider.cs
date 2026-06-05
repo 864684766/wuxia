@@ -19,4 +19,17 @@ public static class NewcomerVillageCharacterWorldScaleProvider
       sourcePixelHeight,
       NewcomerVillageCharacterDisplayConfig.LogicalDisplayHeightPixels);
   }
+
+  /// <summary>
+  /// 按人物身体高度缩放，使 NPC 身体与主角站立帧同高（忽略裁剪框内留白）。
+  /// </summary>
+  /// <param name="bodyHeightPixels">当前帧身体高度（纹理像素）。</param>
+  /// <returns>SpriteBatch 缩放。</returns>
+  public static float FromBodyHeightMatchingPlayer(int bodyHeightPixels)
+  {
+    if (bodyHeightPixels <= 0)
+      return 1f;
+    return NewcomerVillagePlayerSpriteReferenceConfig.BodyDisplayHeightPixels
+      / bodyHeightPixels;
+  }
 }

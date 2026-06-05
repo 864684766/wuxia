@@ -16,7 +16,7 @@ internal static class FarmerTextureBreathFrameCenterXAlignApplier
   /// <param name="textureHeight">纹理高。</param>
   internal static void Apply(Color[] pixels, int textureWidth, int textureHeight)
   {
-    int cw = NewcomerVillageFarmerSpriteConfig.ColumnWidthPixels;
+    int cw = NewcomerVillageFarmerSpriteUniformTrimConfig.UniformWidthPixels;
     for (int i = 0; i < NewcomerVillageFarmerSpriteConfig.BreathFrameCount; i++)
       AlignColumn(pixels, textureWidth, textureHeight, i, cw);
   }

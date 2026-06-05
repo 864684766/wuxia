@@ -3,44 +3,44 @@ using Microsoft.Xna.Framework;
 namespace WyjhlPixel.Game.SceneCharacters.NewcomerVillage.WalkingNpc.Config;
 
 /// <summary>
-/// 乞丐老人各格抠图后源矩形与脚底（纹理绝对坐标，按格内抠图实测，避免跨行串帧）。
+/// 乞丐老人各格源矩形与脚底（230×193 实测，阴影在脚底下方）。
 /// </summary>
 public static class QgrwzNpcSpriteTrimFrameRects
 {
   private static readonly Rectangle[,] TextureRects =
   {
     {
-      new(96, 47, 244, 354),
-      new(492, 47, 242, 354),
-      new(885, 47, 243, 354),
+      new(23, 6, 30, 45),
+      new(99, 6, 30, 45),
+      new(176, 6, 30, 48),
     },
     {
-      new(115, 444, 224, 345),
-      new(510, 444, 223, 345),
-      new(902, 444, 224, 345),
+      new(23, 75, 28, 44),
+      new(98, 75, 28, 44),
+      new(178, 75, 26, 44),
     },
     {
-      new(98, 842, 244, 339),
-      new(493, 842, 237, 338),
-      new(885, 842, 237, 338),
+      new(22, 144, 31, 45),
+      new(99, 144, 30, 44),
+      new(175, 144, 31, 45),
     },
   };
 
   private static readonly Vector2[] FootPivots =
   {
-    new(254, 400),
-    new(621, 400),
-    new(984, 400),
-    new(222, 788),
-    new(611, 788),
-    new(1008, 788),
-    new(242, 1180),
-    new(608, 1180),
-    new(1022, 1180),
+    new(41, 50),
+    new(114, 50),
+    new(190, 53),
+    new(37, 118),
+    new(111, 118),
+    new(190, 118),
+    new(39, 188),
+    new(112, 187),
+    new(195, 188),
   };
 
-  /// <summary>裁剪参考高度（共用缩放）。</summary>
-  public const int ReferenceTrimHeightPixels = 354;
+  /// <summary>裁剪参考高度（含脚底落地阴影）。</summary>
+  public const int ReferenceTrimHeightPixels = 48;
 
   /// <summary>
   /// 取行列表帧源矩形。
