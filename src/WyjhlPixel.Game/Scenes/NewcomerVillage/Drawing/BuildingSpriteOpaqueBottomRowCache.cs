@@ -4,7 +4,7 @@ using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 namespace WyjhlPixel.Game.Scenes.NewcomerVillage.Drawing;
 
 /// <summary>
-/// 启动时缓存每栋建筑最低不透明行（避免每帧 GetData）。
+/// 启动时缓存每栋建筑可见地基行（跳过底缘地皮留白，避免每帧 GetData）。
 /// </summary>
 public static class BuildingSpriteOpaqueBottomRowCache
 {

@@ -21,9 +21,20 @@ public static class NewcomerVillageBuildingShadowSpriteConfig
   public const float TopAnchorOffsetWorldX = 3f;
 
   /// <summary>
-  /// 顶边相对可见地基的 Y 偏移（负值=上移吃进建筑 1–2 行）。
+  /// 顶边相对可见地基的 Y 偏移（负值=上移，与建筑底缘零间距贴合）。
   /// </summary>
-  public const float TopAnchorOverlapWorldY = -6f;
+  public const float TopAnchorOverlapWorldY = -10f;
+
+  /// <summary>底行近白地皮像素亮度下限（RGB 均 ≥ 此值视为留白）。</summary>
+  public const int GroundBleedMinChannel = 200;
+
+  /// <summary>行内近白像素占比达到此值则视为地皮留白行并跳过。</summary>
+  public const float GroundBleedMajorityRatio = 0.7f;
+
+  /// <summary>
+  /// 地基行不透明像素占行宽比例下限（跳过抠图后底缘稀疏描边行）。
+  /// </summary>
+  public const float FoundationRowMinOpaqueCoverageRatio = 0.5f;
 
   /// <summary>绘制层。</summary>
   public static readonly BuildingShadowPaintLayerEntry[] PaintLayers =

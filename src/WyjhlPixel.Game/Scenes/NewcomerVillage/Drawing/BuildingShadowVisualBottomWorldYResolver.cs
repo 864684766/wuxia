@@ -4,7 +4,7 @@ using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 namespace WyjhlPixel.Game.Scenes.NewcomerVillage.Drawing;
 
 /// <summary>
-/// 将建筑脚底换算为可见不透明底边世界 Y。
+/// 将建筑脚底换算为可见地基线世界 Y（跳过贴图底缘近白地皮）。
 /// </summary>
 public static class BuildingShadowVisualBottomWorldYResolver
 {

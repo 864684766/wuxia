@@ -4,7 +4,7 @@ using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 namespace WyjhlPixel.Game.Scenes.NewcomerVillage.Drawing;
 
 /// <summary>
-/// 阴影顶边锚在可见地基线上并略向上重叠，消除草缝。
+/// 阴影顶边锚在可见地基线上并向上重叠，与建筑底缘零间距贴合。
 /// </summary>
 public static class BuildingShadowSpriteTopAnchorResolver
 {

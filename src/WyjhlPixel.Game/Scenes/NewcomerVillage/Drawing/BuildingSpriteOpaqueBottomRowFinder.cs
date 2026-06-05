@@ -1,16 +1,17 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 using WyjhlPixel.Game.Scenes.NewcomerVillage.Navigation.Analysis;
 
 namespace WyjhlPixel.Game.Scenes.NewcomerVillage.Drawing;
 
 /// <summary>
-/// 扫描建筑源矩形内最低不透明行（相对源矩形顶部）。
+/// 扫描建筑源矩形内地基线（跳过贴图底缘近白地皮留白）。
 /// </summary>
 public static class BuildingSpriteOpaqueBottomRowFinder
 {
   /// <summary>
-  /// 查找最低不透明行索引。
+  /// 查找可见地基行索引（相对源矩形顶部）。
   /// </summary>
   /// <param name="texture">建筑纹理（与绘制相同）。</param>
   /// <param name="source">源矩形。</param>
@@ -18,7 +19,7 @@ public static class BuildingSpriteOpaqueBottomRowFinder
   public static int Find(Texture2D texture, Rectangle source)
   {
     var pixels = ReadRegion(texture, source);
-    return ScanBottomRow(pixels, source.Width, source.Height);
+    return ScanFoundationRow(pixels, source.Width, source.Height);
   }
 
   private static Color[] ReadRegion(Texture2D texture, Rectangle source)
@@ -28,23 +29,32 @@ public static class BuildingSpriteOpaqueBottomRowFinder
     return buffer;
   }
 
-  private static int ScanBottomRow(Color[] pixels, int width, int height)
+  private static int ScanFoundationRow(Color[] pixels, int width, int height)
   {
     for (int y = height - 1; y >= 0; y--)
     {
-      if (RowHasOpaque(pixels, width, y))
-        return y;
+      if (!IsSubstantialFoundationRow(pixels, width, y))
+        continue;
+      if (BuildingSpriteGroundBleedRowChecker.IsGroundBleedRow(pixels, width, y))
+        continue;
+      return y;
     }
     return height - 1;
   }
 
-  private static bool RowHasOpaque(Color[] pixels, int width, int y)
+  private static bool IsSubstantialFoundationRow(Color[] pixels, int width, int y)
   {
+    int opaque = 0;
     for (int x = 0; x < width; x++)
     {
       if (BuildingSpriteOpaqueChecker.IsOpaque(pixels[y * width + x]))
-        return true;
+        opaque++;
     }
-    return false;
+
+    if (opaque == 0)
+      return false;
+    float ratio = opaque / (float)width;
+    return ratio >= NewcomerVillageBuildingShadowSpriteConfig
+      .FoundationRowMinOpaqueCoverageRatio;
   }
 }
