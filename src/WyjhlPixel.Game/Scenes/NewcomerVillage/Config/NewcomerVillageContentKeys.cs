@@ -17,8 +17,8 @@ public static class NewcomerVillageContentKeys
   /// <summary>建筑脚底半透明阴影 PNG。</summary>
   public const string BuildingShadow = "Sprites/NewcomerVillage/buildingShadow";
 
-  /// <summary>主角精灵表。</summary>
-  public const string UserRole = "Sprites/UserRole/UserRole";
+  /// <summary>主角行走精灵表（Sprites/Protagonist/walk.png）。</summary>
+  public const string UserRole = "Sprites/Protagonist/walk";
 
   /// <summary>通用宝箱精灵表。</summary>
   public const string Chest = "Sprites/Common/Chest_SpriteSheet";

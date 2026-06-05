@@ -44,13 +44,13 @@
 /processorParam:TextureFilter=Point
 /build:Sprites/NewcomerVillage/buildingShadow.png
 
-#begin Sprites/UserRole/UserRole.png
+#begin Sprites/Protagonist/walk.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyEnabled=False
 /processorParam:PremultiplyAlpha=False
 /processorParam:TextureFilter=Point
-/build:Sprites/UserRole/UserRole.png
+/build:Sprites/Protagonist/walk.png
 
 #begin Sprites/NewcomerVillage/farmer.png
 /importer:TextureImporter

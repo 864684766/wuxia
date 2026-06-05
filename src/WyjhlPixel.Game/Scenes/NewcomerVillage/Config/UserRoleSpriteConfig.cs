@@ -1,7 +1,7 @@
 namespace WyjhlPixel.Game.Scenes.NewcomerVillage.Config;
 
 /// <summary>
-/// UserRole 动画帧索引。
+/// 主角（Protagonist/walk.png）动画帧索引。
 /// </summary>
 public static class UserRoleSpriteConfig
 {
