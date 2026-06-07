@@ -51,21 +51,50 @@ public static class SceneCharacterNpcTextureProcessor
     int h = source.Height;
     bool[] authorTransparent = SceneCharacterAuthorTransparencyPreserver.Capture(pixels);
     bool hasAuthorTransparency = HasAnyAuthorTransparency(authorTransparent);
-    float transparentRatio = CountTransparentRatio(pixels);
+    PrepareWhiteBackgroundHairSafePixels(
+      pixels, w, h, authorTransparent, hasAuthorTransparency);
+    UserRoleOpaqueBodyEnforcer.Enforce(pixels);
+    RestoreAuthorTransparencyIfNeeded(pixels, authorTransparent, hasAuthorTransparency);
+    return CreateTexture(device, w, h, pixels);
+  }
 
-    if (transparentRatio > 0.02f)
-    {
-      FillInteriorHolesAggressively(pixels, w, h, authorTransparent, hasAuthorTransparency);
-      UserRoleOpaqueBodyEnforcer.Enforce(pixels);
-      RestoreAuthorTransparencyIfNeeded(pixels, authorTransparent, hasAuthorTransparency);
-      return CreateTexture(device, w, h, pixels);
-    }
-
-    SceneCharacterColoredConnectivityForegroundPreserver.Apply(pixels, w, h);
+  /// <summary>
+  /// 道士 S100：填孔后在内存中去贴边 fringe，配合绘制描边；不修改磁盘 PNG。
+  /// </summary>
+  public static Texture2D ProcessTaoistS100(Texture2D source, GraphicsDevice device)
+  {
+    var pixels = ReadPixels(source);
+    int w = source.Width;
+    int h = source.Height;
+    bool[] authorTransparent = SceneCharacterAuthorTransparencyPreserver.Capture(pixels);
+    bool hasAuthorTransparency = HasAnyAuthorTransparency(authorTransparent);
+    PrepareWhiteBackgroundHairSafePixels(
+      pixels, w, h, authorTransparent, hasAuthorTransparency);
+    SceneCharacterTaoistDrawEdgeStripRunner.Run(pixels, w, h);
     FillInteriorHolesAggressively(pixels, w, h, authorTransparent, hasAuthorTransparency);
     UserRoleOpaqueBodyEnforcer.Enforce(pixels);
     RestoreAuthorTransparencyIfNeeded(pixels, authorTransparent, hasAuthorTransparency);
     return CreateTexture(device, w, h, pixels);
+  }
+
+  private static void PrepareWhiteBackgroundHairSafePixels(
+    Color[] pixels,
+    int width,
+    int height,
+    bool[] authorTransparent,
+    bool hasAuthorTransparency)
+  {
+    float transparentRatio = CountTransparentRatio(pixels);
+    if (transparentRatio > 0.02f)
+    {
+      FillInteriorHolesAggressively(
+        pixels, width, height, authorTransparent, hasAuthorTransparency);
+      return;
+    }
+
+    SceneCharacterColoredConnectivityForegroundPreserver.Apply(pixels, width, height);
+    FillInteriorHolesAggressively(
+      pixels, width, height, authorTransparent, hasAuthorTransparency);
   }
 
   private static bool HasAnyAuthorTransparency(bool[] authorTransparent)

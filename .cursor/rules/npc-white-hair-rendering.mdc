@@ -1,0 +1,28 @@
+---
+description: NPC 白发/白边/透底 — 纹理与绘制必读（道士 S100 方案）
+alwaysApply: true
+---
+
+# NPC 白发渲染（每次开发必读）
+
+完整文档：**`docs/NPC_SPRITE_WHITE_HAIR_AND_TRANSPARENCY.md`**
+
+## 禁止
+
+- 对 **白发/白须 NPC** 使用 `RunHaloStrip` / `RunChromaStrip` / `RunNeutralGrayStrip`（会剥掉贴边 `#FFFFFF`，**头部透底**）
+- 仅用 **偏移描边** 解决白边（本体上的不透明白像素盖不住）
+- **未经用户要求** 修改 `Content/Sprites/**/*.png` 做抠图/去边实验（用加载时内存处理）
+
+## 必须
+
+| 场景 | 做法 |
+|------|------|
+| 白发/白须/白围裙 NPC | `ProcessTaoistS100` + `SceneCharacterTaoistDrawEdgeStripRunner`（仅：半透明 fringe → 彩色 matte → 须发填缝） |
+| 普通 NPC | `Process` / `ProcessInteriorWhitePreserving` / `ProcessConservativeWhiteKey`（见文档 §4） |
+| 外圈视觉 | `SceneCharacterSpriteBlackOutlineDrawer` + 浅暖灰描边配置（参考 `NewcomerVillageTaoistS100OutlineConfig`） |
+
+## 标杆实现
+
+道士 S100：`TaoistS100TextureProcessor` → `NewcomerVillageTaoistS100FootPinnedDrawInvoker`
+
+新增同类角色：**复制该路径**，勿默认 `FarmerTextureProcessor` / `Process()`。

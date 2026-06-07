@@ -25,6 +25,28 @@ internal static class NewcomerVillageTaoistS100FootPinnedDrawInvoker
     var origin = NewcomerVillageTaoistS100SpriteTrimFootOriginProvider.Get(frameIndex);
     var pos = CameraPositionSnapper.Snap(worldFeet, cameraZoom);
     float drawScale = SceneCharacterFootPinnedDrawScaleSnapper.Snap(scale, cameraZoom);
+    if (NewcomerVillageTaoistS100OutlineConfig.Enabled)
+    {
+      var outlineColor = new Color(
+        NewcomerVillageTaoistS100OutlineConfig.Color.R,
+        NewcomerVillageTaoistS100OutlineConfig.Color.G,
+        NewcomerVillageTaoistS100OutlineConfig.Color.B,
+        color.A);
+      SceneCharacterSpriteBlackOutlineDrawer.Draw(
+        spriteBatch,
+        texture,
+        pos,
+        source,
+        0f,
+        origin,
+        drawScale,
+        SpriteEffects.None,
+        layerDepth,
+        cameraZoom,
+        outlineColor,
+        NewcomerVillageTaoistS100OutlineConfig.ScreenPixels);
+    }
+
     spriteBatch.Draw(texture, pos, source, color, 0f, origin, drawScale, SpriteEffects.None, layerDepth);
   }
 }

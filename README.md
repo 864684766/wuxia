@@ -176,5 +176,6 @@ macOS（Intel）：
 
 **添加图片**：放入 `Content/` 对应子目录 → 在 `Content.mgcb` 登记 → `Content.Load<Texture2D>("相对路径(无扩展名)")`。
 
-**场景 NPC**：见 [docs/SCENE_CHARACTERS.md](docs/SCENE_CHARACTERS.md)（`SceneCharacters/{场景名}/` 分层）。
+**场景 NPC**：见 [docs/SCENE_CHARACTERS.md](docs/SCENE_CHARACTERS.md)（`SceneCharacters/{场景名}/` 分层）。  
+**NPC 白发 / 白边 / 透底（AI 必读）**：见 [docs/NPC_SPRITE_WHITE_HAIR_AND_TRANSPARENCY.md](docs/NPC_SPRITE_WHITE_HAIR_AND_TRANSPARENCY.md)。
 
