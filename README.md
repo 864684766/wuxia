@@ -20,10 +20,12 @@
 ├─ global.json
 ├─ build.bat
 ├─ run.bat
-├─ publish.bat
+├─ publish.bat                    # 发布 Windows x64
+├─ publish-mac.bat                # 在 Windows 上交叉发布 macOS 包
 ├─ build.sh
 ├─ run.sh
-├─ publish/                       # publish 输出目录（执行 publish.bat 生成）
+├─ publish.sh                     # 在 macOS / Git Bash 发布 macOS 包
+├─ publish/                       # publish 输出（见下方发布说明）
 └─ src/
    ├─ WyjhlPixel.Core/            # 框架核心层（可复用）
    │  ├─ WyjhlPixel.Core.csproj
@@ -82,7 +84,8 @@
 | `build.bat` / `build.sh` | 编译 Release |
 | **`run.bat` / `run.sh`** | **编译并启动游戏**（默认进入新手村场景） |
 | `publish.bat` | 发布 Windows x64 到 `publish/` |
-| `publish.sh` | 发布 macOS（默认 Apple Silicon；Intel 见下） |
+| `publish-mac.bat` | **在 Windows 上**交叉发布 macOS 到 `publish/osx-arm64`（或 `osx-x64`） |
+| `publish.sh` | 在 macOS / Git Bash 发布 macOS（默认 Apple Silicon；Intel 见下） |
 
 **Windows（推荐）**
 
@@ -91,6 +94,14 @@ run.bat
 ```
 
 或双击项目根目录下的 **`run.bat`**。
+
+发布 macOS 包（交叉编译，无需 Mac）：
+
+```bat
+publish-mac.bat
+```
+
+Intel Mac：`publish-mac.bat osx-x64`
 
 **Git Bash / WSL / macOS / Linux**
 
@@ -119,30 +130,52 @@ dotnet build src/WyjhlPixel.Game/WyjhlPixel.Game.csproj -c Release
 
 #### 发布（生成可测试目录）
 
-Windows：
+**Windows 本机包**
+
+```bat
+publish.bat
+```
+
+或：
 
 ```bash
 dotnet publish src/WyjhlPixel.Game/WyjhlPixel.Game.csproj -c Release -r win-x64 --self-contained false -o publish
 ```
 
-macOS（Apple Silicon）：
+输出：`publish/WyjhlPixel.Game.exe`
 
-```bash
-chmod +x publish.sh
-./publish.sh
-# 或: dotnet publish ... -r osx-arm64 -o publish/osx-arm64
+**macOS 包（可在 Windows 上交叉发布，无需 Mac）**
+
+```bat
+publish-mac.bat
 ```
 
-macOS（Intel）：
+Intel Mac：
+
+```bat
+publish-mac.bat osx-x64
+```
+
+等价的 `dotnet` 命令：
 
 ```bash
-./publish.sh osx-x64
+dotnet publish src/WyjhlPixel.Game/WyjhlPixel.Game.csproj -c Release -r osx-arm64 --self-contained false -o publish/osx-arm64
 ```
+
+在 macOS / Git Bash 上也可用 `publish.sh`（默认 `osx-arm64`，Intel 传 `osx-x64`）。
 
 输出：
-- `publish/WyjhlPixel.Game.exe`
+- `publish/osx-arm64/WyjhlPixel.Game`（Apple Silicon）
+- `publish/osx-x64/WyjhlPixel.Game`（Intel）
 
-> 说明：当前为 **framework-dependent**（`--self-contained false`），目标机器需要安装 .NET 8 运行时。
+将对应目录拷到 Mac 后运行：
+
+```bash
+chmod +x WyjhlPixel.Game
+./WyjhlPixel.Game
+```
+
+> 说明：当前为 **framework-dependent**（`--self-contained false`），目标机器需要安装 [.NET 8 运行时](https://dotnet.microsoft.com/download/dotnet/8.0)。交叉发布的 macOS 包无法在 Windows 上运行验证，需在目标 Mac 上测试。对外分发未签名包时，用户可能需在「系统设置 → 隐私与安全性」中允许打开。
 
 ## 从哪里开始写游戏
 - 游戏“组合与启动”在 `src/WyjhlPixel.Game/Game1.cs`

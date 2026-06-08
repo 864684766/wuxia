@@ -14,4 +14,5 @@ dotnet publish src/WyjhlPixel.Game/WyjhlPixel.Game.csproj \
 
 echo ""
 echo "输出目录: $(pwd)/${OUT}/WyjhlPixel.Game"
-echo "运行: ./${OUT}/WyjhlPixel.Game"
+echo "运行: chmod +x ${OUT}/WyjhlPixel.Game && ./${OUT}/WyjhlPixel.Game"
+echo "说明: framework-dependent，目标 Mac 需安装 .NET 8 运行时"
